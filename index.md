@@ -85,6 +85,7 @@ excerpt: >
 
 ## 🔥 News
 <div class="news-panel" markdown="1">
+- **2026.11:** Our new co-first-author project **[ActListen](https://empactlab.github.io/ActListen/)** is online: acoustic world models guide active listening for 3D LiDAR sound-source segmentation. Explore the project and demo.
 - **2026.06:** 🎉🎉 Our **Driver-WM** paper has been accepted by **ECCV 2026**. Cheers!
 - **2025.03:** 🎉🎉 Our **VLM-DM** paper has been accepted by **IEEE IV**. Cheers!
 </div>
@@ -137,6 +138,21 @@ excerpt: >
 
 ## Featured Projects
 <div class="card-grid">
+
+  <div class="card card--highlight-actlisten">
+    <a class="actlisten-cover" href="https://empactlab.github.io/ActListen/" target="_blank" rel="noopener noreferrer" aria-label="ActListen project page">
+      <img src="{{ '/assets/images/card_actlisten.webp' | relative_url }}" width="1754" height="897" loading="lazy" alt="ActListen indoor LiDAR point cloud showing a sofa, shelves, table, and cabinet" />
+      <span class="actlisten-cover-label" aria-hidden="true">ActListen<small>Acoustic World Models</small></span>
+    </a>
+    <div class="card-body">
+      <div class="card-title">ActListen <span class="paper-badge paper-badge--actlisten">New · Co-first author</span></div>
+      <p class="card-text">Acoustic world models guide active listening to segment sound sources in a single 3D LiDAR scan. Introducing the AudLiSeg benchmark.</p>
+      <p class="project-links">
+        <a class="btn btn--primary" href="https://empactlab.github.io/ActListen/" target="_blank" rel="noopener noreferrer">Project page</a>
+      </p>
+    </div>
+  </div>
+
 
   <div class="card card--highlight-blue">
     <a href="{{ '/projects/vlm-dm/' | relative_url }}"><img src="{{ '/assets/images/card_vlmdm.jpg' | relative_url }}" alt="VLM-DM" /></a>

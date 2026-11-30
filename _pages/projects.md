@@ -6,9 +6,25 @@ nav: main
 
 {% include langbar.html %}
 
-Selected projects around multimodal AI, autonomous driving, driver monitoring, and world-model-based reasoning.
+Selected projects around multimodal AI, autonomous driving, active acoustic sensing, driver monitoring, and world-model-based reasoning.
 
 <div class="card-grid project-grid">
+
+  <div class="card card--highlight-actlisten" id="actlisten">
+    <a class="actlisten-cover" href="https://empactlab.github.io/ActListen/" target="_blank" rel="noopener noreferrer" aria-label="ActListen project page">
+      <img src="{{ '/assets/images/card_actlisten.webp' | relative_url }}" width="1754" height="897" loading="lazy" alt="ActListen indoor LiDAR point cloud showing a sofa, shelves, table, and cabinet" />
+      <span class="actlisten-cover-label" aria-hidden="true">ActListen<small>Acoustic World Models</small></span>
+    </a>
+    <div class="card-body">
+      <div class="card-title">ActListen <span class="paper-badge paper-badge--actlisten">New · Co-first author</span></div>
+      <p class="card-text">Acoustic World Models for 3D LiDAR Sound-Source Segmentation. Next-Best-Ear selects informative listening poses to refine source masks on the original LiDAR scan, with evaluation on the AudLiSeg benchmark.</p>
+      <p class="project-links">
+        <a class="btn btn--primary" href="https://empactlab.github.io/ActListen/" target="_blank" rel="noopener noreferrer">Project page</a>
+        <a class="btn" href="https://empactlab.github.io/ActListen/#video" target="_blank" rel="noopener noreferrer">Demo</a>
+      </p>
+    </div>
+  </div>
+
   <div class="card card--highlight-blue" id="vlm-dm">
     <a href="{{ '/projects/vlm-dm/' | relative_url }}"><img src="{{ '/assets/images/card_vlmdm.jpg' | relative_url }}" alt="VLM-DM project card" /></a>
     <div class="card-body">

@@ -64,6 +64,7 @@ excerpt: >
 
 ## 🔥 News
 <div class="news-panel" markdown="1">
+- **2026.11：** 最新共同一作项目 **[ActListen](https://empactlab.github.io/ActListen/)** 已上线：通过声学世界模型引导主动聆听，在三维 LiDAR 点云中定位并分割发声物体。欢迎查看项目介绍与演示。
 - **2026.06：** 🎉🎉 我们的 **Driver-WM** 论文被 **ECCV 2026** 接收！
 - **2025.03：** 🎉🎉 我们的 **VLM-DM** 论文被 **IEEE IV** 接收！
 </div>
@@ -110,6 +111,21 @@ excerpt: >
 
 ## 代表项目
 <div class="card-grid">
+
+  <div class="card card--highlight-actlisten">
+    <a class="actlisten-cover" href="https://empactlab.github.io/ActListen/" target="_blank" rel="noopener noreferrer" aria-label="ActListen 项目页">
+      <img src="{{ '/assets/images/card_actlisten.webp' | relative_url }}" width="1754" height="897" loading="lazy" alt="ActListen 室内 LiDAR 点云，包含沙发、书架、桌子和柜子" />
+      <span class="actlisten-cover-label" aria-hidden="true">ActListen<small>Acoustic World Models</small></span>
+    </a>
+    <div class="card-body">
+      <div class="card-title">ActListen <span class="paper-badge paper-badge--actlisten">最新项目 · 共同一作</span></div>
+      <p class="card-text">声学世界模型引导主动聆听，在单次三维 LiDAR 扫描中分割发声物体，并提出 AudLiSeg 评测基准。</p>
+      <p class="project-links">
+        <a class="btn btn--primary" href="https://empactlab.github.io/ActListen/" target="_blank" rel="noopener noreferrer">项目页</a>
+      </p>
+    </div>
+  </div>
+
 
   <div class="card card--highlight-blue">
     <a href="{{ '/zh/projects/vlm-dm/' | relative_url }}"><img src="{{ '/assets/images/card_vlmdm.jpg' | relative_url }}" alt="VLM-DM" /></a>

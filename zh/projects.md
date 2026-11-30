@@ -6,9 +6,25 @@ nav: main_zh
 
 {% include langbar.html %}
 
-这里汇总我围绕多模态人工智能、自动驾驶、驾驶员监测与世界模型推理开展的代表性项目。
+这里汇总我围绕多模态人工智能、自动驾驶、主动声学感知、驾驶员监测与世界模型推理开展的代表性项目。
 
 <div class="card-grid project-grid">
+
+  <div class="card card--highlight-actlisten" id="actlisten">
+    <a class="actlisten-cover" href="https://empactlab.github.io/ActListen/" target="_blank" rel="noopener noreferrer" aria-label="ActListen 项目页">
+      <img src="{{ '/assets/images/card_actlisten.webp' | relative_url }}" width="1754" height="897" loading="lazy" alt="ActListen 室内 LiDAR 点云，包含沙发、书架、桌子和柜子" />
+      <span class="actlisten-cover-label" aria-hidden="true">ActListen<small>Acoustic World Models</small></span>
+    </a>
+    <div class="card-body">
+      <div class="card-title">ActListen <span class="paper-badge paper-badge--actlisten">最新项目 · 共同一作</span></div>
+      <p class="card-text">面向三维 LiDAR 声源分割的声学世界模型。通过 Next-Best-Ear 选择有信息量的聆听位置，逐步优化原始点云中的声源掩码，并在 AudLiSeg 基准上评测。</p>
+      <p class="project-links">
+        <a class="btn btn--primary" href="https://empactlab.github.io/ActListen/" target="_blank" rel="noopener noreferrer">项目页</a>
+        <a class="btn" href="https://empactlab.github.io/ActListen/#video" target="_blank" rel="noopener noreferrer">演示</a>
+      </p>
+    </div>
+  </div>
+
   <div class="card card--highlight-blue" id="vlm-dm">
     <a href="{{ '/zh/projects/vlm-dm/' | relative_url }}"><img src="{{ '/assets/images/card_vlmdm.jpg' | relative_url }}" alt="VLM-DM 项目卡片" /></a>
     <div class="card-body">
