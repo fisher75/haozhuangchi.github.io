@@ -11,8 +11,10 @@ https://www.solarsystemscope.com/textures/download/2k_earth_clouds.jpg
 https://www.solarsystemscope.com/textures/download/2k_earth_nightmap.jpg
 These maps are based on NASA imagery; the source describes its color adjustments.
 The homepage shader projects and lights them on a rotating sphere with a separate
-cloud layer, night-side emission and an illustrative atmosphere. This rendering
-is decorative, not a live view or an accurate current sunlight/weather model.
+cloud layer, night-side emission and an illustrative atmosphere. Sunlight cycles
+over two minutes independently of the surface rotation, revealing dawn, daylight,
+dusk and night. This rendering is decorative, not a live view or an accurate
+current sunlight/weather model.
 
 blue-marble.jpg (loading, no-JavaScript and no-WebGL fallback)
 Title: NASA Blue Marble 2007 West

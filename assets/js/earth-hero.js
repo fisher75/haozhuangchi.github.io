@@ -52,7 +52,9 @@
     void main() {
       vec2 p = vPosition / 0.91;
       float radius = length(p);
-      vec3 sun = normalize(vec3(-0.68, 0.42, 0.52));
+      // An illustrative two-minute light cycle, separate from surface rotation.
+      float sunPhase = -1.3 + uTime * (2.0 * PI / 120.0);
+      vec3 sun = normalize(vec3(sin(sunPhase), 0.22, cos(sunPhase)));
       if (radius > 1.0) {
         // A thin atmospheric limb, with a little more light on the sunlit edge.
         float glow = exp(-(radius - 1.0) * 95.0);
@@ -67,15 +69,17 @@
       float clouds = texture2D(uClouds, mapUV(n, rotation + uTime / 2400.0)).r;
       clouds = smoothstep(0.12, 0.9, clouds);
       float diffuse = dot(n, sun);
-      float day = smoothstep(-0.14, 0.2, diffuse);
+      float day = smoothstep(-0.18, 0.16, diffuse);
       vec3 albedo = pow(surface, vec3(2.2));
       albedo = mix(albedo, vec3(0.93, 0.96, 1.0), clouds * 0.91);
       vec3 color = albedo * (0.012 + 1.15 * max(diffuse, 0.0));
       vec3 lights = texture2D(uNight, uv).rgb;
-      color += pow(lights, vec3(2.0)) * (1.0 - day) * (1.0 - clouds * 0.75) * 1.7;
+      color += pow(lights, vec3(2.0)) * (1.0 - day) * (1.0 - clouds * 0.75) * 2.4;
+      float twilight = exp(-abs(diffuse) * 18.0) * (0.3 + 0.7 * (1.0 - n.z));
+      color += vec3(0.65, 0.19, 0.055) * twilight * 0.07;
       float ocean = smoothstep(0.03, 0.16, surface.b - surface.r) * (1.0 - clouds);
       float specular = pow(max(dot(n, normalize(sun + vec3(0.0, 0.0, 1.0))), 0.0), 70.0);
-      color += vec3(0.45, 0.65, 0.85) * ocean * specular * 0.32;
+      color += vec3(0.45, 0.65, 0.85) * ocean * specular * 0.32 * day;
       float rim = pow(1.0 - n.z, 4.0) * (0.1 + 0.9 * day);
       color += vec3(0.025, 0.12, 0.32) * rim;
       color = pow(max(color, vec3(0.0)), vec3(1.0 / 2.2));
@@ -147,11 +151,21 @@
   }
   function draw() {
     // Limit resolution and frame rate rather than rendering at full mobile DPR.
-    const size = Math.min(1100, Math.round(scene.clientWidth * Math.min(devicePixelRatio || 1, 1.5)));
+    const size = Math.min(1600, Math.round(scene.clientWidth * Math.min(devicePixelRatio || 1, 1.5)));
     if (canvas.width !== size || canvas.height !== size) {
       canvas.width = canvas.height = size;
       gl.viewport(0, 0, size, size);
     }
+    // The oversized globe extends beyond the banner; shade only its visible strip.
+    const globe = scene.getBoundingClientRect();
+    const banner = hero.getBoundingClientRect();
+    const scale = size / globe.width;
+    const left = Math.max(0, Math.floor((banner.left - globe.left) * scale));
+    const right = Math.min(size, Math.ceil((banner.right - globe.left) * scale));
+    const bottom = Math.max(0, Math.floor((globe.bottom - banner.bottom) * scale));
+    const top = Math.min(size, Math.ceil((globe.bottom - banner.top) * scale));
+    gl.enable(gl.SCISSOR_TEST);
+    gl.scissor(left, bottom, Math.max(0, right - left), Math.max(0, top - bottom));
     gl.uniform1f(timeLocation, elapsed);
     gl.uniform1f(pixelLocation, 2.0 / size);
     gl.drawArrays(gl.TRIANGLES, 0, 6);

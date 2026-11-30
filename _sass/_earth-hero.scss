@@ -14,10 +14,10 @@
 .earth-scene {
   position: absolute;
   top: 50%;
-  right: 1%;
-  width: clamp(390px, 43vw, 640px);
+  right: -12%;
+  width: clamp(780px, 86vw, 1280px);
   aspect-ratio: 1;
-  transform: translateY(-48%);
+  transform: translateY(-30%);
   pointer-events: none;
   mix-blend-mode: screen;
 }
@@ -70,23 +70,29 @@
   border-right: 0;
   border-left: 9px solid currentColor;
 }
-.earth-credits { font-size: 10px; line-height: 1.5; }
+.earth-credits {
+  padding: 0.25em 0.55em;
+  border-radius: 4px;
+  background: rgba(3, 11, 23, 0.76);
+  font-size: 10px;
+  line-height: 1.5;
+}
 .earth-credits a { color: inherit; text-decoration: none; }
 .earth-credits a:hover { color: #fff; text-decoration: underline; }
 @media (min-width: 1800px) {
-  .earth-scene { right: calc((100vw - 1700px) / 2); }
+  .earth-scene { right: calc((100vw - 1980px) / 2); }
 }
 @media (max-width: 1000px) {
-  .earth-scene { right: -8%; }
+  .earth-scene { right: -18%; }
   .layout--splash .hero--earth .page__lead { max-width: 70%; }
 }
 @media (max-width: 600px) {
   .layout--splash .page__hero--overlay.hero--earth { min-height: 0; padding: 1.8rem 0 3.8rem; }
   .layout--splash .hero--earth::before {
-    background: linear-gradient(90deg, rgba(6, 19, 36, 0.94), rgba(6, 19, 36, 0.65) 65%, rgba(6, 19, 36, 0.3));
+    background: linear-gradient(90deg, rgba(6, 19, 36, 0.94), rgba(6, 19, 36, 0.72) 65%, rgba(6, 19, 36, 0.5));
   }
   .layout--splash .hero--earth .page__lead { max-width: none; color: #ebf1f8; }
-  .earth-scene { width: 400px; right: -135px; top: 39%; }
+  .earth-scene { width: 800px; right: -360px; top: 39%; }
   .earth-toolbar { right: 1rem; left: 1rem; justify-content: space-between; gap: 0.4rem; }
   .earth-credits { max-width: 160px; text-align: right; }
   .earth-toggle { font-size: 11px; }
