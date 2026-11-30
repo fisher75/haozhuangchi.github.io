@@ -16,6 +16,18 @@ over two minutes independently of the surface rotation, revealing dawn, daylight
 dusk and night. This rendering is decorative, not a live view or an accurate
 current sunlight/weather model.
 
+Spacecraft: original procedural 3D meshes in assets/js/earth-orbiters.js.
+One shuttle-inspired orbiter and two generic solar-array satellites (one on
+mobile), with perspective, depth testing, Earth occlusion and Earth-cast shadow.
+Models are deliberately enlarged relative to Earth for legibility. Orbits and
+speeds are illustrative, with cinematic pacing and staggered phases, not current
+missions, live telemetry, Keplerian timing or scale models.
+No agency logos, model downloads, or third-party spacecraft textures are used.
+Design references (not copied model assets):
+https://www.nasa.gov/centers-and-facilities/langley/the-aeronautics-of-the-space-shuttle/
+https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/
+https://www.nasa.gov/smallsat-institute/sst-soa/thermal-control/
+
 blue-marble.jpg (loading, no-JavaScript and no-WebGL fallback)
 Title: NASA Blue Marble 2007 West
 Credit: NASA/Goddard Space Flight Center/Reto Stockli

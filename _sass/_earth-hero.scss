@@ -19,7 +19,6 @@
   aspect-ratio: 1;
   transform: translateY(-30%);
   pointer-events: none;
-  mix-blend-mode: screen;
 }
 .earth-poster, .earth-canvas {
   position: absolute;
@@ -29,7 +28,7 @@
   height: 100%;
   max-width: none;
 }
-.earth-poster { object-fit: contain; }
+.earth-poster { object-fit: contain; mix-blend-mode: screen; }
 .earth-canvas { opacity: 0; }
 .earth-scene[data-earth-ready] .earth-canvas { opacity: 1; }
 .earth-scene[data-earth-ready] .earth-poster { opacity: 0; }

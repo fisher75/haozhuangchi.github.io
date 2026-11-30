@@ -11,7 +11,7 @@
   let gl;
   try {
     gl = canvas.getContext("webgl", {
-      alpha: true, antialias: false, depth: false, stencil: false,
+      alpha: true, antialias: true, depth: true, stencil: false,
       powerPreference: "low-power", premultipliedAlpha: false
     });
   } catch (_) { /* The NASA poster remains visible if WebGL is unavailable. */ }
@@ -88,7 +88,7 @@
     }
   `;
 
-  let program, buffer, timeLocation, pixelLocation;
+  let program, buffer, positionLocation, timeLocation, pixelLocation, orbiters;
   const textures = [];
   let ready = false, failed = false, inView = true, pageActive = true;
   let paused = motion.matches;
@@ -108,6 +108,7 @@
     scene.removeAttribute("data-earth-ready");
     scene.dataset.earthState = "static";
     toggle.hidden = true;
+    orbiters?.dispose();
     textures.forEach(texture => gl.deleteTexture(texture));
     if (buffer) gl.deleteBuffer(buffer);
     if (program) gl.deleteProgram(program);
@@ -166,9 +167,17 @@
     const top = Math.min(size, Math.ceil((globe.bottom - banner.top) * scale));
     gl.enable(gl.SCISSOR_TEST);
     gl.scissor(left, bottom, Math.max(0, right - left), Math.max(0, top - bottom));
+    gl.disable(gl.DEPTH_TEST);
+    gl.clearDepth(1);
+    gl.clear(gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.enableVertexAttribArray(positionLocation);
+    gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
     gl.uniform1f(timeLocation, elapsed);
     gl.uniform1f(pixelLocation, 2.0 / size);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
+    orbiters?.draw(elapsed, hero.clientWidth <= 600);
   }
   function animate(now) {
     frame = 0;
@@ -221,9 +230,7 @@
       buffer = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
-      const position = gl.getAttribLocation(program, "aPosition");
-      gl.enableVertexAttribArray(position);
-      gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+      positionLocation = gl.getAttribLocation(program, "aPosition");
       timeLocation = gl.getUniformLocation(program, "uTime");
       pixelLocation = gl.getUniformLocation(program, "uPixel");
       await Promise.all([
@@ -232,6 +239,7 @@
         loadTexture(canvas.dataset.night, 2, "uNight")
       ]);
       if (failed) return;
+      orbiters = window.createEarthOrbiters?.(gl);
       draw();
       if (gl.isContextLost() || gl.getError() !== gl.NO_ERROR) throw new Error("Earth rendering unavailable");
       ready = true;
