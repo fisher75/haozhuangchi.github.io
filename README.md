@@ -30,9 +30,14 @@ second `{% seo %}` tag; the theme already generates these fields.
 
 1. After publishing, add a **URL-prefix property** in Google Search Console:
    `https://fisher75.github.io/haozhuangchi.github.io/`.
-2. Select **HTML tag** verification. Put only its `content` value in
-   `google_site_verification` in `_config.yml`, publish, then click Verify.
-   No verification token has been invented or submitted on your behalf.
+2. Select **HTML file** verification. The supplied verification file is stored at
+   the repository root as `googledbcb4ce44fedc87c.html`. Publish it, then confirm
+   that `https://fisher75.github.io/haozhuangchi.github.io/googledbcb4ce44fedc87c.html`
+   displays `google-site-verification: googledbcb4ce44fedc87c.html` before clicking
+   **Verify** in Search Console. Keep this file unchanged after verification.
+   No deployment or verification has been performed on your behalf. The separate
+   `google_site_verification` setting is only for the alternative **HTML tag**
+   method; leave it empty when using this file. Do not put the filename there.
 3. In Sitemaps, submit `sitemap.xml`. The full sitemap URL is
    `https://fisher75.github.io/haozhuangchi.github.io/sitemap.xml`.
 4. Inspect the homepage and `/zh/` with **URL inspection**. Check the indexed
@@ -53,6 +58,7 @@ block Google. Do not rename the repository or change the canonical URLs just
 to troubleshoot indexing; that would be a separate site migration.
 
 References: [URL-prefix properties](https://support.google.com/webmasters/answer/34592),
+[ownership verification](https://support.google.com/webmasters/answer/9008080#html_verification),
 [URL inspection](https://support.google.com/webmasters/answer/9012289),
 [requesting a recrawl](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl),
 [robots.txt handling](https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec).
