@@ -1,7 +1,19 @@
 title: "Haozhuang Chi"
-description: "Autonomous Driving AI • Multimodal LLMs • VLA & World Models"
+name: "Haozhuang Chi"
+description: "Haozhuang Chi (迟浩壮), PhD candidate at NTU Singapore. Research in autonomous driving, embodied AI, multimodal world models and vision-language-action models."
 url: "https://fisher75.github.io"
 baseurl: "/haozhuangchi.github.io"
+og_image: "/assets/images/avatar.jpg"
+og_image_alt: "Haozhuang Chi"
+social:
+  type: Person
+  name: "Haozhuang Chi"
+  links:
+    - "https://scholar.google.com/citations?user=-leHBjoAAAAJ"
+    - "https://www.linkedin.com/in/haozhuang-chi"
+    - "https://github.com/fisher75"
+# Paste only the content value of your Search Console HTML verification tag.
+google_site_verification:
 
 remote_theme: "mmistakes/minimal-mistakes"
 minimal_mistakes_skin: "contrast"

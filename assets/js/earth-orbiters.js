@@ -1,4 +1,4 @@
-/* Original, illustrative spacecraft meshes; no external 3D library or model assets. */
+/* Original Physical AI and spacecraft meshes; no external 3D library or model assets. */
 (() => {
   "use strict";
   const add = (a, b) => a.map((v, i) => v + b[i]);
@@ -8,6 +8,7 @@
   const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
   const unit = a => mul(a, 1 / (Math.hypot(...a) || 1));
   const WHITE = 0, TILE = 1, GOLD = 2, SOLAR = 3, METAL = 4, GLASS = 5;
+  const PAINT = 6, ORANGE = 7, YELLOW = 8, CERAMIC = 9, RED = 10;
 
   class Mesh {
     constructor() { this.vertices = []; }
@@ -35,6 +36,41 @@
         const a = i * Math.PI * 2 / segments, b = (i+1) * Math.PI * 2 / segments;
         this.quad(point(start,r0,a),point(start,r0,b),point(end,r1,b),point(end,r1,a),material);
       }
+    }
+    cylinder(start, end, radius, material, segments = 20) {
+      this.tube(start,end,radius,radius,material,segments);
+      const axis=unit(sub(end,start));
+      const u=unit(cross(axis,Math.abs(axis[1])<.9?[0,1,0]:[1,0,0])), v=cross(axis,u);
+      const rim=(center,angle)=>add(center,mul(add(mul(u,Math.cos(angle)),mul(v,Math.sin(angle))),radius));
+      for(let i=0;i<segments;i++) {
+        const a=i*Math.PI*2/segments,b=(i+1)*Math.PI*2/segments;
+        this.triangle(start,rim(start,b),rim(start,a),material);
+        this.triangle(end,rim(end,a),rim(end,b),material);
+      }
+    }
+    sphere(center, radii, material, segments = 16, bands = 8) {
+      const vertex=(a,b)=>{
+        const n=[Math.sin(b)*Math.cos(a),Math.cos(b),Math.sin(b)*Math.sin(a)];
+        return {p:add(center,n.map((v,i)=>v*radii[i])),n:unit(n.map((v,i)=>v/radii[i]))};
+      };
+      for(let j=0;j<bands;j++) for(let i=0;i<segments;i++) {
+        const a=i*Math.PI*2/segments,b=(i+1)*Math.PI*2/segments,c=j*Math.PI/bands,d=(j+1)*Math.PI/bands;
+        const p=[vertex(a,c),vertex(b,c),vertex(b,d),vertex(a,d)];
+        this.triangle(p[0].p,p[1].p,p[2].p,material,[p[0].n,p[1].n,p[2].n]);
+        this.triangle(p[0].p,p[2].p,p[3].p,material,[p[0].n,p[2].n,p[3].n]);
+      }
+    }
+    rotate(ax, ay, az) {
+      const rotate=([x,y,z])=>{
+        [y,z]=[y*Math.cos(ax)-z*Math.sin(ax),y*Math.sin(ax)+z*Math.cos(ax)];
+        [x,z]=[x*Math.cos(ay)+z*Math.sin(ay),-x*Math.sin(ay)+z*Math.cos(ay)];
+        return [x*Math.cos(az)-y*Math.sin(az),x*Math.sin(az)+y*Math.cos(az),z];
+      };
+      for(let i=0;i<this.vertices.length;i+=7) {
+        this.vertices.splice(i,3,...rotate(this.vertices.slice(i,i+3)));
+        this.vertices.splice(i+3,3,...rotate(this.vertices.slice(i+3,i+6)));
+      }
+      return this;
     }
     prism(points, offset, topMaterial, bottomMaterial) {
       const top = points.map(p => add(p, offset));
@@ -124,6 +160,113 @@
     return mesh;
   }
 
+  function carMesh() {
+    const mesh=new Mesh();
+    mesh.prism([[-.45,-.04,1.17],[.45,-.04,1.17],[.6,-.04,.87],[.61,-.04,-.88],
+      [.48,-.04,-1.14],[-.48,-.04,-1.14],[-.61,-.04,-.88],[-.6,-.04,.87]],
+      [0,.42,0],CERAMIC,CERAMIC);
+    mesh.box([0,.02,0],[1.08,.14,1.8],TILE);
+    const cabin=[[-.49,.38,.73],[.49,.38,.73],[.49,.38,-.78],[-.49,.38,-.78],
+      [-.39,.77,.36],[.39,.77,.36],[.39,.77,-.52],[-.39,.77,-.52]];
+    [[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]].forEach(f=>mesh.quad(...f.map(i=>cabin[i]),GLASS));
+    mesh.prism([cabin[4],cabin[5],cabin[6],cabin[7]],[0,.035,0],PAINT,PAINT);
+    [[0,4],[1,5],[2,6],[3,7],[4,5],[6,7]].forEach(([a,b])=>mesh.cylinder(cabin[a],cabin[b],.025,PAINT,10));
+    for(const side of [-1,1]) {
+      mesh.box([side*.612,.22,0],[.012,.15,.9],PAINT);
+      mesh.box([side*.5,.53,-.12],[.025,.3,.045],PAINT);
+      mesh.box([side*.6,.5,.45],[.18,.08,.14],PAINT);
+      mesh.box([side*.32,.28,1.18],[.26,.075,.02],CERAMIC);
+      mesh.box([side*.32,.28,-1.15],[.24,.065,.02],RED);
+      for(const z of [-.77,.76]) {
+        mesh.cylinder([side*.52,.09,z],[side*.73,.09,z],.24,TILE,24);
+        mesh.cylinder([side*.731,.09,z],[side*.746,.09,z],.14,METAL,20);
+        mesh.cylinder([side*.747,.09,z],[side*.755,.09,z],.055,TILE,12);
+        for(let i=0;i<5;i++) {
+          const a=i*Math.PI*2/5;
+          mesh.cylinder([side*.76,.09,z],[side*.76,.09+.13*Math.cos(a),z+.13*Math.sin(a)],.014,CERAMIC,6);
+        }
+      }
+    }
+    mesh.box([0,.17,1.185],[.46,.06,.015],TILE);
+    mesh.cylinder([0,.81,-.05],[0,.94,-.05],.11,METAL);
+    mesh.cylinder([0,.94,-.05],[0,.98,-.05],.095,GLASS);
+    return mesh.rotate(0,0,.3);
+  }
+
+  function humanoidMesh() {
+    const mesh=new Mesh();
+    mesh.sphere([0,.37,0],[.33,.36,.19],CERAMIC);
+    mesh.box([0,.43,.18],[.3,.21,.025],PAINT);
+    mesh.cylinder([0,.67,0],[0,.8,.015],.085,METAL);
+    mesh.sphere([0,.95,.04],[.23,.26,.2],CERAMIC);
+    mesh.box([0,.99,.226],[.34,.12,.035],GLASS);
+    for(const x of [-.09,.09]) mesh.sphere([x,1,.249],[.022,.018,.008],PAINT,10,6);
+    mesh.box([0,-.05,0],[.43,.18,.28],TILE);
+    for(const side of [-1,1]) {
+      const shoulder=[side*.38,.52,0], elbow=[side*.51,.13,side>0?.22:0];
+      const wrist=[side*.44,-.17,side>0?.43:.12];
+      [shoulder,elbow,wrist].forEach(p=>mesh.sphere(p,[.095,.095,.095],METAL,12,6));
+      mesh.cylinder(shoulder,elbow,.092,CERAMIC,14);
+      mesh.cylinder(elbow,wrist,.073,CERAMIC,14);
+      mesh.box(add(wrist,[0,-.08,0]),[.12,.15,.085],CERAMIC);
+      for(let i=0;i<3;i++) mesh.cylinder(add(wrist,[-.038+i*.038,-.13,0]),add(wrist,[-.038+i*.038,-.22,.025]),.013,METAL,8);
+      const hip=[side*.16,-.14,0], knee=[side*.19,-.58,side>0?.12:-.05], ankle=[side*.18,-.95,side>0?.24:-.08];
+      [hip,knee,ankle].forEach(p=>mesh.sphere(p,[.105,.105,.105],METAL,12,6));
+      mesh.cylinder(hip,knee,.11,CERAMIC,14);
+      mesh.cylinder(knee,ankle,.08,CERAMIC,14);
+      mesh.box(add(ankle,[0,-.08,.07]),[.23,.13,.36],CERAMIC);
+      mesh.box(add(ankle,[0,-.15,.07]),[.24,.025,.37],TILE);
+    }
+    // Face the viewer rather than showing only the top of an upright robot's head.
+    return mesh.rotate(-Math.PI/2,Math.PI/2,0);
+  }
+
+  function armMesh() {
+    const mesh=new Mesh();
+    mesh.cylinder([0,-1.02,0],[0,-.85,0],.3,METAL);
+    mesh.cylinder([0,-.85,0],[0,-.58,0],.19,ORANGE);
+    const joints=[[0,-.58,0],[-.44,.12,0],[.14,.63,0],[.49,.37,0]];
+    joints.forEach((p,i)=>{
+      const radius=i<2?.145:.105;
+      mesh.sphere(p,[radius,radius,radius],METAL,14,8);
+      mesh.cylinder(add(p,[0,0,-radius]),add(p,[0,0,radius]),radius*.8,ORANGE,18);
+      mesh.cylinder(add(p,[0,0,radius]),add(p,[0,0,radius+.015]),radius*.32,TILE,12);
+    });
+    for(let i=0;i<joints.length-1;i++) {
+      mesh.cylinder(joints[i],joints[i+1],i===0?.11:.085,ORANGE,18);
+      mesh.cylinder(add(joints[i],[0,0,-.08]),add(joints[i+1],[0,0,-.08]),.018,TILE,8);
+    }
+    mesh.cylinder(joints[3],[.66,.34,0],.07,METAL,16);
+    mesh.box([.69,.34,0],[.08,.24,.13],TILE);
+    for(const side of [-1,1]) {
+      mesh.box([.8,.34+side*.105,0],[.18,.04,.075],METAL);
+      mesh.box([.885,.34+side*.075,0],[.035,.09,.075],TILE);
+    }
+    return mesh.rotate(-Math.PI/2,Math.PI/2,0);
+  }
+
+  function quadrupedMesh() {
+    const mesh=new Mesh();
+    mesh.box([0,.14,0],[.5,.25,1.02],TILE);
+    mesh.sphere([0,.27,0],[.3,.18,.6],YELLOW);
+    mesh.box([0,.3,.59],[.35,.24,.25],YELLOW);
+    mesh.box([0,.31,.725],[.28,.12,.025],GLASS);
+    for(const x of [-.085,.085]) mesh.sphere([x,.32,.746],[.035,.035,.015],METAL,12,6);
+    for(const side of [-1,1]) for(const front of [-1,1]) {
+      const z=front*.38;
+      const hip=[side*.31,.16,z], knee=[side*.37,-.22,z-front*.17+side*.04], foot=[side*.36,-.65,z+front*.06];
+      mesh.sphere(hip,[.115,.115,.115],METAL,12,6);
+      mesh.cylinder(hip,knee,.075,CERAMIC,14);
+      mesh.sphere(knee,[.088,.088,.088],METAL,12,6);
+      mesh.cylinder(knee,foot,.042,TILE,12);
+      mesh.sphere(foot,[.075,.055,.08],TILE,12,6);
+      mesh.cylinder(add(hip,[side*.1,0,0]),add(hip,[side*.13,0,0]),.06,YELLOW,14);
+    }
+    mesh.cylinder([0,.42,.2],[0,.53,.2],.075,METAL,14);
+    mesh.cylinder([0,.53,.2],[0,.55,.2],.07,GLASS,14);
+    return mesh.rotate(0,.2,Math.PI/2);
+  }
+
   const vertexSource = `
     precision highp float;
     attribute vec3 aPosition;
@@ -140,7 +283,7 @@
     varying vec3 vLocal;
     varying float vMaterial;
     void main() {
-      // Cinematic pacing lingers on the visible side; the three phases are staggered.
+      // Cinematic pacing lingers on the visible side; model phases are staggered.
       float meanAngle = uTime * 6.28318530718 / uOrbit.y + uPhase;
       float angle = meanAngle - .72*sin(meanAngle);
       vec3 radial = uOrbitU*cos(angle) + uOrbitV*sin(angle);
@@ -203,8 +346,18 @@
         specularity=.65; shininess=85.0;
       } else if (vMaterial < 4.5) {
         base=vec3(.4,.46,.53); specularity=.65; shininess=65.0;
-      } else {
+      } else if (vMaterial < 5.5) {
         base=vec3(.025,.09,.16); specularity=.9; shininess=110.0;
+      } else if (vMaterial < 6.5) {
+        base=vec3(.12,.38,.48); specularity=.65; shininess=90.0;
+      } else if (vMaterial < 7.5) {
+        base=vec3(.9,.34,.09); specularity=.3; shininess=45.0;
+      } else if (vMaterial < 8.5) {
+        base=vec3(.85,.64,.16); specularity=.35; shininess=45.0;
+      } else if (vMaterial < 9.5) {
+        base=vec3(.8,.85,.88); specularity=.35; shininess=55.0;
+      } else {
+        base=vec3(.66,.06,.08); specularity=.4; shininess=60.0;
       }
       vec3 n=normalize(vNormal);
       if (!gl_FrontFacing) n=-n;
@@ -219,7 +372,7 @@
       vec3 color=pow(base,vec3(2.2))*(vec3(.055,.07,.1)+vec3(1.3,1.24,1.13)*diffuse);
       color+=pow(base,vec3(2.2))*vec3(.04,.08,.16)*earthshine;
       color+=vec3(.92,.95,1.0)*highlight*specularity;
-      if (vMaterial>4.5) color+=vec3(.015,.04,.07)*pow(1.0-max(dot(n,view),0.0),3.0);
+      if (vMaterial>4.5 && vMaterial<5.5) color+=vec3(.015,.04,.07)*pow(1.0-max(dot(n,view),0.0),3.0);
       gl_FragColor=vec4(pow(max(color,vec3(0.0)),vec3(1.0/2.2)),1.0);
     }
   `;
@@ -255,17 +408,22 @@
         gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(mesh.vertices),gl.STATIC_DRAW);
         return {buffer,count:mesh.vertices.length/7};
       }
+      const car=upload(carMesh()), humanoid=upload(humanoidMesh());
+      const arm=upload(armMesh()), quadruped=upload(quadrupedMesh());
       const shuttle=upload(shuttleMesh()), satellite=upload(satelliteMesh());
       function orbit(mesh, radial, direction, radius, period, scale, bank) {
         const u=unit(radial), v=unit(sub(direction,mul(u,dot(u,direction))));
         return {mesh,u,v,parameters:[radius,period,scale,bank]};
       }
       const craft = [
-        orbit(shuttle,[.05,.43,.9],[-.8,.1,.2],1.17,210,.048,.46),
-        orbit(satellite,[.03,.19,.98],[-.8,-.1,.2],1.19,210,.032,.25),
-        orbit(satellite,[-.02,.31,.95],[.8,.05,-.3],1.24,210,.028,-.3)
+        orbit(car,[.05,.43,.9],[-.8,.1,.2],1.17,240,.059,.12),
+        orbit(humanoid,[.03,.19,.98],[-.8,-.1,.2],1.19,240,.058,.08),
+        orbit(arm,[-.02,.34,.95],[-.8,.08,.2],1.2,240,.058,-.12),
+        orbit(quadruped,[.02,.21,.98],[-.8,-.08,.2],1.18,240,.068,.08),
+        orbit(shuttle,[.02,.43,.9],[-.8,.1,.2],1.17,240,.041,.46),
+        orbit(satellite,[.03,.25,.98],[-.8,-.1,.2],1.2,240,.027,.25)
       ];
-      const phases = [0,-.9,-3.6];
+      const phases = [0,-1.05,-2.1,-3.15,-4.2,-5.25];
       return {
         draw(time,mobile) {
           gl.useProgram(program);
@@ -275,7 +433,7 @@
           gl.uniform1f(uniforms.uTime,time);
           gl.uniform1f(uniforms.uMobile,mobile ? 1 : 0);
           craft.forEach(({mesh,u,v,parameters},index) => {
-            if (mobile && index===2) return;
+            if (mobile && index>=4) return;
             gl.bindBuffer(gl.ARRAY_BUFFER,mesh.buffer);
             attributes.forEach((attribute,i) => {
               gl.enableVertexAttribArray(attribute);
@@ -284,7 +442,7 @@
             gl.uniform3fv(uniforms.uOrbitU,u);
             gl.uniform3fv(uniforms.uOrbitV,v);
             gl.uniform4fv(uniforms.uOrbit,parameters);
-            gl.uniform1f(uniforms.uPhase,mobile ? -index*Math.PI : phases[index]);
+            gl.uniform1f(uniforms.uPhase,mobile ? -index*Math.PI/2 : phases[index]);
             gl.drawArrays(gl.TRIANGLES,0,mesh.count);
           });
           attributes.forEach(attribute=>gl.disableVertexAttribArray(attribute));

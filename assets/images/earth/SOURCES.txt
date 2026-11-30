@@ -16,10 +16,12 @@ over two minutes independently of the surface rotation, revealing dawn, daylight
 dusk and night. This rendering is decorative, not a live view or an accurate
 current sunlight/weather model.
 
-Spacecraft: original procedural 3D meshes in assets/js/earth-orbiters.js.
-One shuttle-inspired orbiter and two generic solar-array satellites (one on
-mobile), with perspective, depth testing, Earth occlusion and Earth-cast shadow.
-Models are deliberately enlarged relative to Earth for legibility. Orbits and
+Orbiting objects: original procedural 3D meshes in assets/js/earth-orbiters.js.
+An autonomous car, humanoid robot, industrial manipulator, quadruped robot,
+shuttle-inspired orbiter and one generic solar-array satellite. Mobile prioritizes
+the four Physical AI models. All use perspective, depth testing, Earth occlusion
+and Earth-cast shadow. This is a thematic research illustration, not a claim that
+cars or robots are operating in orbit. Models are enlarged for legibility. Orbits and
 speeds are illustrative, with cinematic pacing and staggered phases, not current
 missions, live telemetry, Keplerian timing or scale models.
 No agency logos, model downloads, or third-party spacecraft textures are used.
