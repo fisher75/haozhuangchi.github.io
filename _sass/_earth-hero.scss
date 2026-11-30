@@ -1,0 +1,96 @@
+.layout--splash .page__hero--overlay.hero--earth {
+  min-height: 350px;
+  padding: 2.2rem 0 3rem;
+  background-image:
+    radial-gradient(ellipse at 84% 48%, rgba(34, 83, 124, 0.23), transparent 57%),
+    linear-gradient(110deg, #061324, #02060e);
+}
+.layout--splash .hero--earth::before {
+  z-index: 1;
+  background: linear-gradient(90deg, #061324 3%, rgba(6, 19, 36, 0.95) 32%, rgba(6, 19, 36, 0.5) 55%, transparent 77%);
+}
+.layout--splash .hero--earth > .wrapper { z-index: 2; }
+.layout--splash .hero--earth .page__lead { max-width: 58%; }
+.earth-scene {
+  position: absolute;
+  top: 50%;
+  right: 1%;
+  width: clamp(390px, 43vw, 640px);
+  aspect-ratio: 1;
+  transform: translateY(-48%);
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.earth-poster, .earth-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.earth-poster { object-fit: contain; }
+.earth-canvas { opacity: 0; }
+.earth-scene[data-earth-ready] .earth-canvas { opacity: 1; }
+.earth-scene[data-earth-ready] .earth-poster { opacity: 0; }
+.earth-toolbar {
+  position: absolute;
+  z-index: 3;
+  right: 1.1rem;
+  bottom: 0.55rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: #a6b8cd;
+}
+.earth-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.3em 0.7em;
+  border: 1px solid rgba(177, 207, 232, 0.26);
+  border-radius: 8px;
+  background: rgba(3, 11, 23, 0.7);
+  color: #dce8f5;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.earth-toggle[hidden] { display: none; }
+.earth-toggle:hover { background: #18324c; border-color: #7894b2; }
+.earth-toggle:focus-visible { outline-color: #98d3ef; }
+.earth-toggle__icon { width: 9px; height: 11px; border-left: 3px solid currentColor; border-right: 3px solid currentColor; }
+.earth-toggle[aria-pressed="true"] .earth-toggle__icon {
+  width: 0;
+  height: 0;
+  border: 6px solid transparent;
+  border-right: 0;
+  border-left: 9px solid currentColor;
+}
+.earth-credits { font-size: 10px; line-height: 1.5; }
+.earth-credits a { color: inherit; text-decoration: none; }
+.earth-credits a:hover { color: #fff; text-decoration: underline; }
+@media (min-width: 1800px) {
+  .earth-scene { right: calc((100vw - 1700px) / 2); }
+}
+@media (max-width: 1000px) {
+  .earth-scene { right: -8%; }
+  .layout--splash .hero--earth .page__lead { max-width: 70%; }
+}
+@media (max-width: 600px) {
+  .layout--splash .page__hero--overlay.hero--earth { min-height: 0; padding: 1.8rem 0 3.8rem; }
+  .layout--splash .hero--earth::before {
+    background: linear-gradient(90deg, rgba(6, 19, 36, 0.94), rgba(6, 19, 36, 0.65) 65%, rgba(6, 19, 36, 0.3));
+  }
+  .layout--splash .hero--earth .page__lead { max-width: none; color: #ebf1f8; }
+  .earth-scene { width: 400px; right: -135px; top: 39%; }
+  .earth-toolbar { right: 1rem; left: 1rem; justify-content: space-between; gap: 0.4rem; }
+  .earth-credits { max-width: 160px; text-align: right; }
+  .earth-toggle { font-size: 11px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .earth-canvas, .earth-poster { transition: opacity 0.7s ease; }
+}

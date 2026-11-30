@@ -3,9 +3,8 @@ layout: splash
 permalink: /zh/
 nav: main_zh
 header:
-  overlay_color: "#142b45"
-  overlay_image: /assets/images/patagonia-banner.jpg
-  overlay_filter: "0"
+  overlay_color: "#030b17"
+  earth: true
   actions:
     - label: "项目"
       url: /zh/projects/

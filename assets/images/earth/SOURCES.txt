@@ -1,0 +1,28 @@
+Earth hero assets (downloaded 2026-11-30)
+
+surface.jpg, clouds.jpg, night.jpg
+Creator: Solar System Scope, developed by INOVE.
+Source: https://www.solarsystemscope.com/textures/
+License: Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+Original, unmodified 2048 x 1024 equirectangular maps:
+https://www.solarsystemscope.com/textures/download/2k_earth_daymap.jpg
+https://www.solarsystemscope.com/textures/download/2k_earth_clouds.jpg
+https://www.solarsystemscope.com/textures/download/2k_earth_nightmap.jpg
+These maps are based on NASA imagery; the source describes its color adjustments.
+The homepage shader projects and lights them on a rotating sphere with a separate
+cloud layer, night-side emission and an illustrative atmosphere. This rendering
+is decorative, not a live view or an accurate current sunlight/weather model.
+
+blue-marble.jpg (loading, no-JavaScript and no-WebGL fallback)
+Title: NASA Blue Marble 2007 West
+Credit: NASA/Goddard Space Flight Center/Reto Stockli
+NASA ID: GSFC_20171208_Archive_e002131
+https://images.nasa.gov/details/GSFC_20171208_Archive_e002131
+Original, unmodified 1919 x 1919 image supplied by the user:
+https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002131/GSFC_20171208_Archive_e002131~large.jpg
+Source metadata lists UseRestrictions as "none" and encourages reuse:
+https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002131/metadata.json
+
+Visible source/CC BY attribution is provided below the Earth in both languages.
+No endorsement by NASA or Solar System Scope is implied.

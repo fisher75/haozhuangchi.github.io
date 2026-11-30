@@ -1,0 +1,26 @@
+{% assign earth_pause = "Pause Earth" %}
+{% assign earth_play = "Play Earth" %}
+{% if page.url contains '/zh/' %}
+  {% assign earth_pause = "暂停地球动画" %}
+  {% assign earth_play = "播放地球动画" %}
+{% endif %}
+<div class="earth-scene" aria-hidden="true" data-earth-state="loading">
+  <img class="earth-poster" src="{{ '/assets/images/earth/blue-marble.jpg' | relative_url }}" width="1919" height="1919" alt="" fetchpriority="high" decoding="async">
+  <canvas class="earth-canvas"
+    data-surface="{{ '/assets/images/earth/surface.jpg' | relative_url }}"
+    data-clouds="{{ '/assets/images/earth/clouds.jpg' | relative_url }}"
+    data-night="{{ '/assets/images/earth/night.jpg' | relative_url }}"></canvas>
+</div>
+<div class="earth-toolbar">
+  <button class="earth-toggle" type="button" hidden data-pause="{{ earth_pause }}" data-play="{{ earth_play }}" aria-pressed="false">
+    <span class="earth-toggle__icon" aria-hidden="true"></span>
+    <span class="earth-toggle__label">{{ earth_pause }}</span>
+  </button>
+  <small class="earth-credits">
+    <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>
+    (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)
+    <span aria-hidden="true">·</span>
+    <a href="https://images.nasa.gov/details/GSFC_20171208_Archive_e002131" title="NASA / Goddard Space Flight Center / Reto Stöckli" target="_blank" rel="noopener">NASA</a>
+  </small>
+</div>
+<script defer src="{{ '/assets/js/earth-hero.js' | relative_url }}"></script>
