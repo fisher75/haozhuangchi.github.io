@@ -15,7 +15,7 @@
   position: absolute;
   top: 50%;
   right: -12%;
-  width: clamp(780px, 86vw, 1280px);
+  width: clamp(897px, 98.9vw, 1472px);
   aspect-ratio: 1;
   transform: translateY(-30%);
   pointer-events: none;
@@ -86,12 +86,12 @@
   .layout--splash .hero--earth .page__lead { max-width: 70%; }
 }
 @media (max-width: 600px) {
-  .layout--splash .page__hero--overlay.hero--earth { min-height: 0; padding: 1.8rem 0 3.8rem; }
+  .layout--splash .page__hero--overlay.hero--earth { min-height: 0; padding: 1.8rem 0 10.6rem; }
   .layout--splash .hero--earth::before {
-    background: linear-gradient(90deg, rgba(6, 19, 36, 0.94), rgba(6, 19, 36, 0.72) 65%, rgba(6, 19, 36, 0.5));
+    background: linear-gradient(180deg, rgba(6, 19, 36, 0.82), rgba(6, 19, 36, 0.72) 62%, rgba(6, 19, 36, 0.08) 82%, rgba(6, 19, 36, 0.28));
   }
   .layout--splash .hero--earth .page__lead { max-width: none; color: #ebf1f8; }
-  .earth-scene { width: 800px; right: -360px; top: 39%; }
+  .earth-scene { width: 920px; right: calc(50% - 615px); top: 39%; }
   .earth-toolbar { right: 1rem; left: 1rem; justify-content: space-between; gap: 0.4rem; }
   .earth-credits { max-width: 160px; text-align: right; }
   .earth-toggle { font-size: 11px; }

@@ -10,6 +10,42 @@
   const WHITE = 0, TILE = 1, GOLD = 2, SOLAR = 3, METAL = 4, GLASS = 5;
   const PAINT = 6, ORANGE = 7, YELLOW = 8, CERAMIC = 9, RED = 10;
 
+  function tumbleRotation(time, [pitchRate, yawRate, rollRate, phase]) {
+    const sway = (rate, offset) => Math.sin(time*rate+offset)-Math.sin(offset);
+    const pitch = time*pitchRate + .24*sway(.37,phase);
+    const yaw = time*yawRate + .18*sway(.29,phase+1.2);
+    const roll = time*rollRate + .2*sway(.43,phase+2.4);
+    const sx=Math.sin(pitch), cx=Math.cos(pitch), sy=Math.sin(yaw), cy=Math.cos(yaw);
+    const sz=Math.sin(roll), cz=Math.cos(roll);
+    // Column-major Rz * Ry * Rx, shared by positions and normals to preserve lighting.
+    return [cy*cz,cy*sz,-sy, sx*sy*cz-cx*sz,sx*sy*sz+cx*cz,sx*cy,
+      cx*sy*cz+sx*sz,cx*sy*sz-sx*cz,cx*cy];
+  }
+
+  function foregroundRadial(index, radius, mobile, {globe, banner}) {
+    const anchors = mobile
+      ? [[.125,.55],[.375,.4],[.625,.57],[.875,.45]]
+      : [[.22,.2],[.78,.28],[.25,.72],[.8,.78]];
+    const left = mobile ? banner.left+12 : Math.max(banner.left+banner.width*(banner.width<=1000?.73:.64),globe.left+globe.width*.2);
+    const right = mobile ? banner.right-12 : Math.min(banner.right-24,globe.right-globe.width*.08);
+    const top = mobile ? banner.bottom-144 : banner.top+36;
+    const bottom = banner.bottom-64;
+    const [x,y] = anchors[index];
+    let screen = [(left+(right-left)*x-globe.left)*2/globe.width-1,
+      1-(top+(bottom-top)*y-globe.top)*2/globe.height];
+    const focal = .91*Math.sqrt(4.2*4.2-1);
+    const limit = .94*focal*radius/Math.sqrt(4.2*4.2-radius*radius);
+    screen = mul(screen,Math.min(1,limit/(Math.hypot(...screen)||1)));
+    // Place the first frame on the near orbital shell, not behind the Earth.
+    const ray = unit([screen[0]/focal,screen[1]/focal,-1]);
+    const b = 4.2*ray[2];
+    const distance = -b-Math.sqrt(Math.max(0,b*b-4.2*4.2+radius*radius));
+    const p = add([0,0,4.2],mul(ray,distance));
+    const azimuth = mobile ? -.12 : 0;
+    return unit([Math.cos(azimuth)*p[0]-Math.sin(azimuth)*p[2],p[1],
+      Math.sin(azimuth)*p[0]+Math.cos(azimuth)*p[2]]);
+  }
+
   class Mesh {
     constructor() { this.vertices = []; }
     triangle(a, b, c, material, normals) {
@@ -275,6 +311,7 @@
     uniform vec3 uOrbitU;
     uniform vec3 uOrbitV;
     uniform vec4 uOrbit; // radius, period, scale, bank
+    uniform mat3 uTumble;
     uniform float uTime;
     uniform float uPhase;
     uniform float uMobile;
@@ -283,7 +320,7 @@
     varying vec3 vLocal;
     varying float vMaterial;
     void main() {
-      // Cinematic pacing lingers on the visible side; model phases are staggered.
+      // Cinematic pacing lingers on the visible side while each model tumbles independently.
       float meanAngle = uTime * 6.28318530718 / uOrbit.y + uPhase;
       float angle = meanAngle - .72*sin(meanAngle);
       vec3 radial = uOrbitU*cos(angle) + uOrbitV*sin(angle);
@@ -292,7 +329,7 @@
       float bank = uOrbit.w + .1*sin(angle);
       vec3 up = radial*cos(bank) - right*sin(bank);
       right = right*cos(bank) + radial*sin(bank);
-      mat3 attitude = mat3(right,up,forward);
+      mat3 attitude = mat3(right,up,forward)*uTumble;
       vec3 position = radial*uOrbit.x + attitude*aPosition*uOrbit.z;
       vec3 normal = attitude*aNormal;
       // A small change of viewing azimuth keeps the foreground craft in mobile's crop.
@@ -399,7 +436,7 @@
       gl.attachShader(program,compile(gl.FRAGMENT_SHADER,fragmentSource));
       gl.linkProgram(program);
       if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
-      const uniforms=Object.fromEntries(['uTime','uPhase','uMobile','uOrbitU','uOrbitV','uOrbit'].map(name=>[name,gl.getUniformLocation(program,name)]));
+      const uniforms=Object.fromEntries(['uTime','uPhase','uMobile','uOrbitU','uOrbitV','uOrbit','uTumble'].map(name=>[name,gl.getUniformLocation(program,name)]));
       const attributes=['aPosition','aNormal','aMaterial'].map(name=>gl.getAttribLocation(program,name));
       function upload(mesh) {
         const buffer=gl.createBuffer();
@@ -411,28 +448,40 @@
       const car=upload(carMesh()), humanoid=upload(humanoidMesh());
       const arm=upload(armMesh()), quadruped=upload(quadrupedMesh());
       const shuttle=upload(shuttleMesh()), satellite=upload(satelliteMesh());
-      function orbit(mesh, radial, direction, radius, period, scale, bank) {
+      function orbit(mesh, radial, direction, radius, period, scale, bank, tumble) {
         const u=unit(radial), v=unit(sub(direction,mul(u,dot(u,direction))));
-        return {mesh,u,v,parameters:[radius,period,scale,bank]};
+        return {mesh,u,v,direction,tumble,parameters:[radius,period,scale,bank]};
       }
       const craft = [
-        orbit(car,[.05,.43,.9],[-.8,.1,.2],1.17,240,.059,.12),
-        orbit(humanoid,[.03,.19,.98],[-.8,-.1,.2],1.19,240,.058,.08),
-        orbit(arm,[-.02,.34,.95],[-.8,.08,.2],1.2,240,.058,-.12),
-        orbit(quadruped,[.02,.21,.98],[-.8,-.08,.2],1.18,240,.068,.08),
-        orbit(shuttle,[.02,.43,.9],[-.8,.1,.2],1.17,240,.041,.46),
-        orbit(satellite,[.03,.25,.98],[-.8,-.1,.2],1.2,240,.027,.25)
+        orbit(car,[.05,.43,.9],[-.8,.1,.2],1.17,240,.059,.12,[.1,.07,.2,.6]),
+        orbit(humanoid,[.03,.19,.98],[-.8,-.1,.2],1.19,260,.058,.08,[.17,-.11,.08,1.9]),
+        orbit(arm,[-.02,.34,.95],[-.8,.08,.2],1.2,280,.058,-.12,[-.12,.19,.1,3.1]),
+        orbit(quadruped,[.02,.21,.98],[-.8,-.08,.2],1.18,250,.068,.08,[.2,.08,-.1,4.4]),
+        orbit(shuttle,[.02,.43,.9],[-.8,.1,.2],1.17,240,.041,.46,[.015,.02,.04,.8]),
+        orbit(satellite,[.03,.25,.98],[-.8,-.1,.2],1.2,240,.027,.25,[.025,.04,-.025,2.1])
       ];
-      const phases = [0,-1.05,-2.1,-3.15,-4.2,-5.25];
+      const phases = [0,0,0,0,-4.2,-5.25];
+      let framingKey;
       return {
-        draw(time,mobile) {
+        draw(time,mobile,framing) {
+          if (framing) {
+            const {globe,banner}=framing;
+            const key=[mobile,globe.left-banner.left,globe.top-banner.top,globe.width,banner.width,banner.height].join(',');
+            if (key!==framingKey) {
+              craft.slice(0,4).forEach((item,index)=>{
+                item.u=foregroundRadial(index,item.parameters[0],mobile,framing);
+                item.v=unit(sub(item.direction,mul(item.u,dot(item.u,item.direction))));
+              });
+              framingKey=key;
+            }
+          }
           gl.useProgram(program);
           gl.enable(gl.DEPTH_TEST);
           gl.depthFunc(gl.LEQUAL);
           gl.disable(gl.CULL_FACE);
           gl.uniform1f(uniforms.uTime,time);
           gl.uniform1f(uniforms.uMobile,mobile ? 1 : 0);
-          craft.forEach(({mesh,u,v,parameters},index) => {
+          craft.forEach(({mesh,u,v,parameters,tumble},index) => {
             if (mobile && index>=4) return;
             gl.bindBuffer(gl.ARRAY_BUFFER,mesh.buffer);
             attributes.forEach((attribute,i) => {
@@ -441,8 +490,9 @@
             });
             gl.uniform3fv(uniforms.uOrbitU,u);
             gl.uniform3fv(uniforms.uOrbitV,v);
-            gl.uniform4fv(uniforms.uOrbit,parameters);
-            gl.uniform1f(uniforms.uPhase,mobile ? -index*Math.PI/2 : phases[index]);
+            gl.uniform4fv(uniforms.uOrbit,mobile ? [parameters[0],parameters[1],parameters[2]*.68,parameters[3]] : parameters);
+            gl.uniformMatrix3fv(uniforms.uTumble,false,tumbleRotation(time,tumble));
+            gl.uniform1f(uniforms.uPhase,phases[index]);
             gl.drawArrays(gl.TRIANGLES,0,mesh.count);
           });
           attributes.forEach(attribute=>gl.disableVertexAttribArray(attribute));

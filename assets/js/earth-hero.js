@@ -177,7 +177,7 @@
     gl.uniform1f(timeLocation, elapsed);
     gl.uniform1f(pixelLocation, 2.0 / size);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
-    orbiters?.draw(elapsed, hero.clientWidth <= 600);
+    orbiters?.draw(elapsed, hero.clientWidth <= 600, {globe, banner});
   }
   function animate(now) {
     frame = 0;
