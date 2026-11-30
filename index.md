@@ -26,6 +26,9 @@ excerpt: >
 ## Hi, I'm Haozhuang 👋
 
 <div class="intro-split">
+  <div class="headshot-wrap">
+    <img class="headshot" src="{{ '/assets/images/avatar.jpg' | relative_url }}" width="240" height="240" alt="Haozhuang Chi portrait"/>
+  </div>
   <div class="intro-text">
     <p>
       I am a fourth-year Ph.D. candidate at the School of Mechanical and Aerospace Engineering, Nanyang Technological University (NTU), Singapore.
@@ -75,9 +78,6 @@ excerpt: >
     </div>
   </div>
 
-  <div class="headshot-wrap">
-    <img class="headshot" src="{{ '/assets/images/avatar.jpg' | relative_url }}" alt="Haozhuang Chi portrait"/>
-  </div>
 </div>
 
 ### Open for Jobs globally (2027–)

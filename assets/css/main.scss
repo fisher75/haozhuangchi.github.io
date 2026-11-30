@@ -307,31 +307,51 @@
   max-width: 162px;
 }
 
-/* --- Home intro split (photo visible, not blurred) --- */
+/* Keep the portrait in the text flow instead of reserving a full column. */
 .intro-split {
-  display: grid;
-  grid-template-columns: 1.35fr 0.65fr;
-  gap: 1.2rem;
-  align-items: center;
+  display: flow-root;
   margin: 0.9rem 0 0.2rem 0;
 }
-@media (max-width: 900px) {
-  .intro-split { grid-template-columns: 1fr; }
-}
-.headshot {
-  width: 240px;
-  height: 240px;
-  border-radius: 22px;
-  object-fit: cover;
-  border: 1px solid rgba(255,255,255,0.18);
-  box-shadow: 0 16px 34px rgba(0,0,0,0.25);
+.intro-text > p {
+  margin: 0 0 0.9em;
 }
 .headshot-wrap {
-  display:flex;
-  justify-content:flex-start;
+  float: right;
+  width: clamp(160px, 18vw, 216px);
+  margin: 0.15rem 0 0.8rem 1.4rem;
 }
-@media (max-width: 900px) {
-  .headshot-wrap { justify-content:center; }
+.headshot {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 18px;
+  object-fit: cover;
+  border: 1px solid rgba(255,255,255,0.18);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.14);
+}
+.intro-text > .logo-strip {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 900px;
+}
+.intro-text .logo-pill {
+  width: 100%;
+  min-width: 0;
+}
+.intro-text .logo-pill img {
+  max-width: 100%;
+}
+@media (max-width: 600px) {
+  .headshot-wrap {
+    float: none;
+    width: 144px;
+    margin: 0 auto 1rem;
+  }
+  .intro-text > .logo-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 /* --- Make top hero (splash) shorter --- */
 .page__hero--overlay {

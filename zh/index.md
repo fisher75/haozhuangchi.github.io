@@ -24,6 +24,9 @@ excerpt: >
 ## 您好，我是迟浩壮
 
 <div class="intro-split">
+  <div class="headshot-wrap">
+    <img class="headshot" src="{{ '/assets/images/avatar.jpg' | relative_url }}" width="240" height="240" alt="迟浩壮 个人照片"/>
+  </div>
   <div class="intro-text">
     <p>
       我目前是新加坡南洋理工大学机械与航空航天工程学院的博士生四年级，研究方向聚焦于自动驾驶与具身智能领域的多模态人工智能（Physical AI），尤其是世界模型、大模型、VLA 等在复杂动态场景中的感知、预测与决策应用。我在德国完成本科和硕士阶段学习，硕士毕业于慕尼黑工业大学机器人专业，并有奥迪、CARIAD、Continental 和 AUMOVIO 多家行业头部相关工作、实习与项目经历。
@@ -52,9 +55,6 @@ excerpt: >
     </div>
   </div>
 
-  <div class="headshot-wrap">
-    <img class="headshot" src="{{ '/assets/images/avatar.jpg' | relative_url }}" alt="迟浩壮 个人照片"/>
-  </div>
 </div>
 
 
