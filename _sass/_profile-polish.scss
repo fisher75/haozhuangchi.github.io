@@ -43,21 +43,22 @@ a:focus-visible, button:focus-visible {
   isolation: isolate;
   overflow: hidden;
   margin-bottom: 1.5rem;
+  min-height: clamp(0px, 20vw, 480px);
   padding: 2rem 0 1.7rem;
-  background-image: radial-gradient(ellipse at 95% 5%, rgba(52, 154, 169, 0.25), transparent 48%), linear-gradient(115deg, #102039, #183c54);
+  background-size: cover;
+  background-position: center 32%;
+  background-repeat: no-repeat;
 }
-.layout--splash .page__hero--overlay::after {
+.layout--splash .page__hero--overlay::before {
   content: "";
   position: absolute;
-  z-index: -1;
-  width: 28rem;
-  height: 28rem;
-  right: -7rem;
-  top: -15rem;
-  border: 1px solid rgba(163, 214, 230, 0.24);
-  border-radius: 50%;
-  box-shadow: 0 0 0 3rem rgba(163, 214, 230, 0.035), 0 0 0 6rem rgba(163, 214, 230, 0.025);
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10, 24, 36, 0.82), rgba(10, 24, 36, 0.58) 54%, rgba(10, 24, 36, 0.12));
   pointer-events: none;
+}
+.layout--splash .page__hero--overlay > .wrapper {
+  position: relative;
+  z-index: 1;
 }
 .layout--splash .page__hero--overlay .page__title {
   margin-bottom: 0.45rem;
@@ -65,7 +66,7 @@ a:focus-visible, button:focus-visible {
   font-weight: 800;
   letter-spacing: -0.045em;
   line-height: 1.15;
-  text-shadow: none;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
 }
 .layout--splash .page__hero--overlay .page__lead {
   max-width: 64ch;
@@ -90,7 +91,7 @@ a:focus-visible, button:focus-visible {
   margin: 0;
   padding: 0.65em 1em;
   border: 1px solid rgba(219, 230, 239, 0.4);
-  background: rgba(255, 255, 255, 0.055);
+  background: rgba(12, 30, 45, 0.55);
   border-radius: 10px;
   color: #fff;
   font-size: 0.82rem;
@@ -187,7 +188,7 @@ a:focus-visible, button:focus-visible {
 .card > a:first-child { display: block; aspect-ratio: 3 / 2; overflow: hidden; }
 .card > a:first-child img { width: 100%; height: 100%; object-fit: cover; }
 .card > .vlmdm-cover { background: #e9effb; }
-.card > .vlmdm-cover img { object-fit: contain; }
+.card > a.vlmdm-cover:first-child img { object-fit: contain; }
 .card .card-body { display: flex; flex: 1; flex-direction: column; padding: 1rem; }
 .card .card-title { color: var(--profile-ink); font-size: 1.05rem; letter-spacing: -0.02em; }
 .card .card-text { color: var(--profile-muted); opacity: 1; font-size: clamp(16px, 0.82rem, 18px); line-height: 1.65; }

@@ -1,0 +1,7 @@
+Asset: patagonia-banner.jpg
+Dimensions: 1500 x 1000 pixels; original download, not upscaled or edited.
+Source page: https://www.travelandleisure.com/travel-advisor-patagonia-travel-tips-8727451
+Image URL: https://www.travelandleisure.com/thmb/ct9Mk6UWFXus1ITxkpS4vDqcaxw=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/TAL-torres-del-paine-national-park-patagonia-chile-ALISTJORDANPOST1024-14fe5d6adb3949468caee0702776a5d4.jpg
+Photo credit shown by the source: Marco Bottigelli/Getty Images.
+The site owner supplied and selected this image. Reuse permission has not been verified.
+The banner is cropped responsively in _sass/_profile-polish.scss; the source image is preserved.

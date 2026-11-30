@@ -4,6 +4,8 @@ permalink: /
 nav: main
 header:
   overlay_color: "#142b45"
+  overlay_image: /assets/images/patagonia-banner.jpg
+  overlay_filter: "0"
   actions:
     - label: "Projects"
       url: /projects/
