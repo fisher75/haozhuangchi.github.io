@@ -8,6 +8,8 @@ nav: main
 
 Research publications are checked against my [Google Scholar profile](https://scholar.google.com/citations?user=-leHBjoAAAAJ&hl=zh-CN), project pages, and publisher records. Preprints and published papers are labeled separately.
 
+Within each year, entries are ordered newest first by their initial preprint release, or publication date when no preprint is listed.
+
 ## Latest Work
 
 **ActListen: Acoustic World Models for 3D LiDAR Sound-Source Segmentation.** <span class="paper-badge paper-badge--actlisten">New · Co-first author</span><br>
@@ -17,55 +19,55 @@ Research publications are checked against my [Google Scholar profile](https://sc
 
 ## 2026
 
-1. **PV-WM: A Heterogeneous Micro-Macro World Model for Articulated Pedestrian-Vehicle Co-Rollout.** <span class="paper-badge paper-badge--pv">arXiv 2026</span><br>
-   **Haozhuang Chi**, Jingsong Liang, Ziying Song, Lei Yang, Shihao Li, Haoruo Zhang, Chen Lv.<br>
-   *arXiv preprint, 2026.*<br>
-   Project: **[PV-WM]({{ '/pv-wm/' | relative_url }})** · arXiv: **[2609.07328](https://arxiv.org/abs/2609.07328)** · PDF: **[arXiv PDF](https://arxiv.org/pdf/2609.07328)**
-
-2. **Driver-WM: A Driver-Centric Traffic-Conditioned Latent World Model for In-Cabin Dynamics Rollout.** <span class="paper-badge">ECCV 2026</span><br>
-   **Haozhuang Chi**, Daosheng Qiu, Hao Su, Haochen Liu, Zirui Li, Haoruo Zhang, Chen Lv.<br>
-   *Computer Vision -- ECCV 2026, pp. 402-421. Springer Nature Switzerland, 2026.*<br>
-   Project: **[Driver-WM]({{ '/driver-wm/' | relative_url }})** · DOI: **[10.1007/978-3-032-37083-9_23](https://doi.org/10.1007/978-3-032-37083-9_23)** · arXiv: **[2605.05092](https://arxiv.org/abs/2605.05092)**
-
-3. **Deep reinforcement learning for autonomous driving decision-making: Algorithms, applications and challenges.**<br>
+1. **Deep reinforcement learning for autonomous driving decision-making: Algorithms, applications and challenges.**<br>
    Jing Li, Peng Wu, Xiaoqiang Yang, Zhixing Li, Pengwen Xiong, Lie Yang, **Haozhuang Chi**, Xianda Xie, Cheng Zeng, Weihong Cen, Guo Yang.<br>
    *Engineering Applications of Artificial Intelligence, 184 (Part 2):116390, 2026.*<br>
    DOI: **[10.1016/j.engappai.2026.116390](https://doi.org/10.1016/j.engappai.2026.116390)**
 
-4. **CANTraj: Recovering Vehicle Trajectories from CAN Signals in Naturalistic Driving.**<br>
+2. **CANTraj: Recovering Vehicle Trajectories from CAN Signals in Naturalistic Driving.**<br>
    Yuhang Wang, Jingxin Yang, Chuheng Wei, Suyang Chen, **Haozhuang Chi**, Hao Zhou.<br>
    *arXiv preprint, 2026.*<br>
    arXiv: **[2611.18442](https://arxiv.org/abs/2611.18442)** · PDF: **[arXiv PDF](https://arxiv.org/pdf/2611.18442)**
 
-5. **FSVL: Taxonomic Fast-Slow Vision-to-Language Collaborative Framework for Interpretable Confusable Fish Species Identification and Knowledge Generation in the Middle Yangtze River.**<br>
+3. **FSVL: Taxonomic Fast-Slow Vision-to-Language Collaborative Framework for Interpretable Confusable Fish Species Identification and Knowledge Generation in the Middle Yangtze River.**<br>
    Meng Liang, Fucheng Wang, Lang Zhao, Jun Chen, Ziying Li, Yuxiang Zhao, **Haozhuang Chi**, Wenkai Fang, Qiong Zhou, Junlin Yang, Jinming Wu.<br>
    *arXiv preprint, 2026.*<br>
    arXiv: **[2610.31880](https://arxiv.org/abs/2610.31880)** · PDF: **[arXiv PDF](https://arxiv.org/pdf/2610.31880)**
 
-6. **Proactive Robot Assistance via Event-Driven Reasoning over State Changes.**<br>
+4. **Proactive Robot Assistance via Event-Driven Reasoning over State Changes.**<br>
    Fengkai Liu, Hao Su, **Haozhuang Chi**, Rui Geng, Congzhi Ren, Xuqing Liu, Chenfei Xu, Yuichi Ohsita, Liyun Zhang.<br>
    *arXiv preprint, 2026.*<br>
    arXiv: **[2610.08344](https://arxiv.org/abs/2610.08344)** · PDF: **[arXiv PDF](https://arxiv.org/pdf/2610.08344)**
 
-7. **THPL: A Vision-to-Language Decision Support Framework for Rainbow Trout Feeding Management in RAS.**<br>
+5. **THPL: A Vision-to-Language Decision Support Framework for Rainbow Trout Feeding Management in RAS.**<br>
    Meng Liang, Guanbo Feng, **Haozhuang Chi**, Shilong Zhao, Zhixin Xiong, Yuhang He, Wenfeng Han, Tianhao Zhao, Zhihong Ma, Ying Liu.<br>
    *arXiv preprint, 2026.*<br>
    arXiv: **[2610.02378](https://arxiv.org/abs/2610.02378)** · PDF: **[arXiv PDF](https://arxiv.org/pdf/2610.02378)**
 
-8. **MomWorld: Momentum-Aware Latent World Model for Long-Horizon Autonomous Driving.**<br>
+6. **MomWorld: Momentum-Aware Latent World Model for Long-Horizon Autonomous Driving.**<br>
    Ziying Song, Shengkai Zhang, Lei Yang, **Haozhuang Chi**, Yuchen Liu, Jiangtao Su, Lin Liu, Ziyang Liu, Chen Lv.<br>
    *arXiv preprint, 2026.*<br>
    arXiv: **[2609.33737](https://arxiv.org/abs/2609.33737)** · PDF: **[arXiv PDF](https://arxiv.org/pdf/2609.33737)**
 
-9. **A Comprehensive Review of Vision-Based Fatigue Detection Algorithms.**<br>
+7. **PV-WM: A Heterogeneous Micro-Macro World Model for Articulated Pedestrian-Vehicle Co-Rollout.** <span class="paper-badge paper-badge--pv">arXiv 2026</span><br>
+   **Haozhuang Chi**, Jingsong Liang, Ziying Song, Lei Yang, Shihao Li, Haoruo Zhang, Chen Lv.<br>
+   *arXiv preprint, 2026.*<br>
+   Project: **[PV-WM]({{ '/pv-wm/' | relative_url }})** · arXiv: **[2609.07328](https://arxiv.org/abs/2609.07328)** · PDF: **[arXiv PDF](https://arxiv.org/pdf/2609.07328)**
+
+8. **A Comprehensive Review of Vision-Based Fatigue Detection Algorithms.**<br>
    Congying Tang, Jiansheng Liu, Jian Xiong, Jinheng Han, Ming Cao, **Haozhuang Chi**, Yu Zhang, Bin Zhou, Lie Yang.<br>
    *SSRN preprint, 2026.*<br>
    DOI: **[10.2139/ssrn.7152575](https://doi.org/10.2139/ssrn.7152575)** · SSRN: **[7152575](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7152575)**
 
-10. **Risk-Aware Selective Multimodal Driver Monitoring with Driver-State World Modeling.**<br>
+9. **Risk-Aware Selective Multimodal Driver Monitoring with Driver-State World Modeling.**<br>
    Daosheng Qiu, **Haozhuang Chi**, Hao Su, Shu Long, Xinyue Miao, Yongle Dong, Wei Zhang.<br>
    *arXiv preprint, 2026.*<br>
    arXiv: **[2606.26922](https://arxiv.org/abs/2606.26922)** · PDF: **[arXiv PDF](https://arxiv.org/pdf/2606.26922)**
+
+10. **Driver-WM: A Driver-Centric Traffic-Conditioned Latent World Model for In-Cabin Dynamics Rollout.** <span class="paper-badge">ECCV 2026</span><br>
+   **Haozhuang Chi**, Daosheng Qiu, Hao Su, Haochen Liu, Zirui Li, Haoruo Zhang, Chen Lv.<br>
+   *Computer Vision -- ECCV 2026, pp. 402-421. Springer Nature Switzerland, 2026.*<br>
+   Project: **[Driver-WM]({{ '/driver-wm/' | relative_url }})** · DOI: **[10.1007/978-3-032-37083-9_23](https://doi.org/10.1007/978-3-032-37083-9_23)** · arXiv: **[2605.05092](https://arxiv.org/abs/2605.05092)**
 
 11. **Event-Driven Proactive Assistive Manipulation with Grounded Vision-Language Planning.**<br>
    Fengkai Liu, Hao Su, **Haozhuang Chi**, Rui Geng, Congzhi Ren, Xuqing Liu, Yucheng Xu, Yuichi Ohsita, Liyun Zhang.<br>

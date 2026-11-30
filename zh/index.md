@@ -126,22 +126,12 @@ excerpt: >
     </div>
   </div>
 
-
-  <div class="card card--highlight-blue">
-    <a href="{{ '/zh/projects/vlm-dm/' | relative_url }}"><img src="{{ '/assets/images/card_vlmdm.jpg' | relative_url }}" alt="VLM-DM" /></a>
+  <div class="card card--highlight-pv">
+    <a href="{{ '/pv-wm/' | relative_url }}"><img src="{{ '/assets/images/card_pvwm.png' | relative_url }}" alt="PV-WM" /></a>
     <div class="card-body">
-      <div class="card-title">VLM-DM <span class="paper-badge paper-badge--blue">IEEE IV 2025</span></div>
-      <p class="card-text">统一视觉语言模型实现多任务驾驶员监测（分心/情绪/疲劳），支持 LoRA 参数高效微调。已被 IEEE IV 2025 接收。</p>
-      <p><a class="btn btn--primary" href="{{ '/zh/projects/vlm-dm/' | relative_url }}">项目页</a></p>
-    </div>
-  </div>
-
-  <div class="card">
-    <a href="{{ '/zh/projects/' | relative_url }}"><img src="{{ '/assets/images/card_vla.jpg' | relative_url }}" alt="VLA & World Models" /></a>
-    <div class="card-body">
-      <div class="card-title">VLA & 世界模型</div>
-      <p class="card-text">面向安全关键推理的 video-language(-action) 与世界模型 rollout。</p>
-      <p><a class="btn btn--primary" href="{{ '/zh/projects/' | relative_url }}">概览</a></p>
+      <div class="card-title">PV-WM <span class="paper-badge paper-badge--pv">arXiv 2026</span></div>
+      <p class="card-text">面向关节行人与刚体车辆协同推演的异构微观—宏观世界模型，并同步建模交互几何关系。</p>
+      <p><a class="btn btn--primary" href="{{ '/pv-wm/' | relative_url }}">项目页</a></p>
     </div>
   </div>
 
@@ -154,12 +144,12 @@ excerpt: >
     </div>
   </div>
 
-  <div class="card card--highlight-pv">
-    <a href="{{ '/pv-wm/' | relative_url }}"><img src="{{ '/assets/images/card_pvwm.png' | relative_url }}" alt="PV-WM" /></a>
+  <div class="card card--highlight-blue">
+    <a href="{{ '/zh/projects/vlm-dm/' | relative_url }}"><img src="{{ '/assets/images/card_vlmdm.jpg' | relative_url }}" alt="VLM-DM" /></a>
     <div class="card-body">
-      <div class="card-title">PV-WM <span class="paper-badge paper-badge--pv">arXiv 2026</span></div>
-      <p class="card-text">面向关节行人与刚体车辆协同推演的异构微观—宏观世界模型，并同步建模交互几何关系。</p>
-      <p><a class="btn btn--primary" href="{{ '/pv-wm/' | relative_url }}">项目页</a></p>
+      <div class="card-title">VLM-DM <span class="paper-badge paper-badge--blue">IEEE IV 2025</span></div>
+      <p class="card-text">统一视觉语言模型实现多任务驾驶员监测（分心/情绪/疲劳），支持 LoRA 参数高效微调。已被 IEEE IV 2025 接收。</p>
+      <p><a class="btn btn--primary" href="{{ '/zh/projects/vlm-dm/' | relative_url }}">项目页</a></p>
     </div>
   </div>
 
@@ -171,9 +161,7 @@ excerpt: >
       <p><a class="btn btn--primary" href="{{ '/zh/projects/' | relative_url }}">概览</a></p>
     </div>
   </div>
-
 </div>
-
 ---
 
 ## 快速链接

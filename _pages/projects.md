@@ -25,24 +25,15 @@ Selected projects around multimodal AI, autonomous driving, active acoustic sens
     </div>
   </div>
 
-  <div class="card card--highlight-blue" id="vlm-dm">
-    <a href="{{ '/projects/vlm-dm/' | relative_url }}"><img src="{{ '/assets/images/card_vlmdm.jpg' | relative_url }}" alt="VLM-DM project card" /></a>
+  <div class="card card--highlight-pv" id="pv-wm">
+    <a href="{{ '/pv-wm/' | relative_url }}"><img src="{{ '/assets/images/card_pvwm.png' | relative_url }}" alt="PV-WM project card" /></a>
     <div class="card-body">
-      <div class="card-title">VLM-DM <span class="paper-badge paper-badge--blue">IEEE IV 2025</span></div>
-      <p class="card-text">Unified visual-language model for multitask driver monitoring, covering distraction, emotion, and drowsiness recognition with parameter-efficient LoRA adaptation.</p>
+      <div class="card-title">PV-WM <span class="paper-badge paper-badge--pv">arXiv 2026</span></div>
+      <p class="card-text">A heterogeneous micro-macro world model that jointly rolls out articulated pedestrians, rigid vehicles, and synchronized interaction geometry.</p>
       <p class="project-links">
-        <a class="btn btn--primary" href="{{ '/projects/vlm-dm/' | relative_url }}">Project page</a>
-        <a class="btn" href="{{ '/assets/papers/VLM-DM_IV2025.pdf' | relative_url }}">Paper PDF</a>
+        <a class="btn btn--primary" href="{{ '/pv-wm/' | relative_url }}">Project page</a>
+        <a class="btn" href="https://arxiv.org/abs/2609.07328">arXiv</a>
       </p>
-    </div>
-  </div>
-
-  <div class="card" id="vla-world-models">
-    <a href="#vla-world-models"><img src="{{ '/assets/images/card_vla.jpg' | relative_url }}" alt="VLA and world models project card" /></a>
-    <div class="card-body">
-      <div class="card-title">VLA & World Models</div>
-      <p class="card-text">Video-language(-action) interfaces and world-model rollouts for safety-critical perception, planning, and decision support in dynamic driving scenes.</p>
-      <p class="project-links"><a class="btn btn--primary" href="#vla-world-models-details">Overview</a></p>
     </div>
   </div>
 
@@ -58,14 +49,14 @@ Selected projects around multimodal AI, autonomous driving, active acoustic sens
     </div>
   </div>
 
-  <div class="card card--highlight-pv" id="pv-wm">
-    <a href="{{ '/pv-wm/' | relative_url }}"><img src="{{ '/assets/images/card_pvwm.png' | relative_url }}" alt="PV-WM project card" /></a>
+  <div class="card card--highlight-blue" id="vlm-dm">
+    <a href="{{ '/projects/vlm-dm/' | relative_url }}"><img src="{{ '/assets/images/card_vlmdm.jpg' | relative_url }}" alt="VLM-DM project card" /></a>
     <div class="card-body">
-      <div class="card-title">PV-WM <span class="paper-badge paper-badge--pv">arXiv 2026</span></div>
-      <p class="card-text">A heterogeneous micro-macro world model that jointly rolls out articulated pedestrians, rigid vehicles, and synchronized interaction geometry.</p>
+      <div class="card-title">VLM-DM <span class="paper-badge paper-badge--blue">IEEE IV 2025</span></div>
+      <p class="card-text">Unified visual-language model for multitask driver monitoring, covering distraction, emotion, and drowsiness recognition with parameter-efficient LoRA adaptation.</p>
       <p class="project-links">
-        <a class="btn btn--primary" href="{{ '/pv-wm/' | relative_url }}">Project page</a>
-        <a class="btn" href="https://arxiv.org/abs/2609.07328">arXiv</a>
+        <a class="btn btn--primary" href="{{ '/projects/vlm-dm/' | relative_url }}">Project page</a>
+        <a class="btn" href="{{ '/assets/papers/VLM-DM_IV2025.pdf' | relative_url }}">Paper PDF</a>
       </p>
     </div>
   </div>
@@ -79,12 +70,7 @@ Selected projects around multimodal AI, autonomous driving, active acoustic sens
     </div>
   </div>
 </div>
-
 ## Project Notes
-
-<a id="vla-world-models-details"></a>
-### VLA & World Models
-This thread explores video-language(-action) models and latent world models as interfaces for safety-aware planning, scene understanding, and future-state reasoning.
 
 <a id="au-ttc-details"></a>
 ### AU-TTC

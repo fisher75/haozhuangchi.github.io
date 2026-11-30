@@ -153,22 +153,12 @@ excerpt: >
     </div>
   </div>
 
-
-  <div class="card card--highlight-blue">
-    <a href="{{ '/projects/vlm-dm/' | relative_url }}"><img src="{{ '/assets/images/card_vlmdm.jpg' | relative_url }}" alt="VLM-DM" /></a>
+  <div class="card card--highlight-pv">
+    <a href="{{ '/pv-wm/' | relative_url }}"><img src="{{ '/assets/images/card_pvwm.png' | relative_url }}" alt="PV-WM" /></a>
     <div class="card-body">
-      <div class="card-title">VLM-DM <span class="paper-badge paper-badge--blue">IEEE IV 2025</span></div>
-      <p class="card-text">Unified VLM for multitask driver monitoring with LoRA (distraction / emotion / drowsiness). Accepted by IEEE IV 2025.</p>
-      <p><a class="btn btn--primary" href="{{ '/projects/vlm-dm/' | relative_url }}">Project page</a></p>
-    </div>
-  </div>
-
-  <div class="card">
-    <a href="{{ '/projects/' | relative_url }}#vla-world-models"><img src="{{ '/assets/images/card_vla.jpg' | relative_url }}" alt="VLA & World Models" /></a>
-    <div class="card-body">
-      <div class="card-title">VLA & World Models</div>
-      <p class="card-text">Video-language(-action) interfaces and world-model rollouts for safety & planning.</p>
-      <p><a class="btn btn--primary" href="{{ '/projects/' | relative_url }}#vla-world-models">Overview</a></p>
+      <div class="card-title">PV-WM <span class="paper-badge paper-badge--pv">arXiv 2026</span></div>
+      <p class="card-text">Heterogeneous micro-macro world modeling for articulated pedestrian-vehicle co-rollout and synchronized interaction geometry.</p>
+      <p><a class="btn btn--primary" href="{{ '/pv-wm/' | relative_url }}">Project page</a></p>
     </div>
   </div>
 
@@ -181,12 +171,12 @@ excerpt: >
     </div>
   </div>
 
-  <div class="card card--highlight-pv">
-    <a href="{{ '/pv-wm/' | relative_url }}"><img src="{{ '/assets/images/card_pvwm.png' | relative_url }}" alt="PV-WM" /></a>
+  <div class="card card--highlight-blue">
+    <a href="{{ '/projects/vlm-dm/' | relative_url }}"><img src="{{ '/assets/images/card_vlmdm.jpg' | relative_url }}" alt="VLM-DM" /></a>
     <div class="card-body">
-      <div class="card-title">PV-WM <span class="paper-badge paper-badge--pv">arXiv 2026</span></div>
-      <p class="card-text">Heterogeneous micro-macro world modeling for articulated pedestrian-vehicle co-rollout and synchronized interaction geometry.</p>
-      <p><a class="btn btn--primary" href="{{ '/pv-wm/' | relative_url }}">Project page</a></p>
+      <div class="card-title">VLM-DM <span class="paper-badge paper-badge--blue">IEEE IV 2025</span></div>
+      <p class="card-text">Unified VLM for multitask driver monitoring with LoRA (distraction / emotion / drowsiness). Accepted by IEEE IV 2025.</p>
+      <p><a class="btn btn--primary" href="{{ '/projects/vlm-dm/' | relative_url }}">Project page</a></p>
     </div>
   </div>
 
@@ -198,9 +188,7 @@ excerpt: >
       <p><a class="btn btn--primary" href="{{ '/projects/' | relative_url }}#au-ttc">Overview</a></p>
     </div>
   </div>
-
 </div>
-
 ---
 
 ## Quick links
