@@ -50,7 +50,7 @@ nav: main_zh
   </div>
 
   <div class="card card--highlight-blue" id="vlm-dm">
-    <a href="{{ '/zh/projects/vlm-dm/' | relative_url }}"><img src="{{ '/assets/images/card_vlmdm.jpg' | relative_url }}" alt="VLM-DM 项目卡片" /></a>
+    <a class="vlmdm-cover" href="{{ '/zh/projects/vlm-dm/' | relative_url }}"><img src="{{ '/assets/images/card_vlmdm_attention.jpg' | relative_url }}" width="2058" height="1565" loading="lazy" alt="VLM-DM 原论文中的 SAM-DD、KMU-FED 和 NTHU-DDD 驾驶员监测注意力可视化" /></a>
     <div class="card-body">
       <div class="card-title">VLM-DM <span class="paper-badge paper-badge--blue">IEEE IV 2025</span></div>
       <p class="card-text">统一视觉语言模型实现多任务驾驶员监测，覆盖分心、情绪与疲劳识别，并结合 LoRA 实现参数高效适配。</p>

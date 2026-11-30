@@ -315,10 +315,14 @@
 .intro-text > p {
   margin: 0 0 0.9em;
 }
+.intro-text {
+  font-size: 18px;
+  line-height: 1.65;
+}
 .headshot-wrap {
   float: right;
-  width: clamp(160px, 18vw, 216px);
-  margin: 0.15rem 0 0.8rem 1.4rem;
+  width: clamp(144px, 15vw, 180px);
+  margin: 0.15rem 0 0.7rem 1.15rem;
 }
 .headshot {
   display: block;
@@ -345,23 +349,15 @@
 }
 @media (max-width: 600px) {
   .headshot-wrap {
-    float: none;
-    width: 144px;
-    margin: 0 auto 1rem;
+    width: clamp(88px, 25vw, 112px);
+    margin: 0.15rem 0 0.6rem 0.85rem;
+  }
+  .intro-text {
+    font-size: 16px;
+    line-height: 1.7;
   }
   .intro-text > .logo-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-/* --- Make top hero (splash) shorter --- */
-.page__hero--overlay {
-  padding-top: 1.6rem !important;   /* 默认会很大，这里压缩 */
-  padding-bottom: 1.2rem !important;
-}
-
-@media (max-width: 900px) {
-  .page__hero--overlay {
-    padding-top: 1.6rem !important;
-    padding-bottom: 1.2rem !important;
-  }
-}
+@import "profile-polish";

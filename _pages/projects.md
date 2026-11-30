@@ -50,7 +50,7 @@ Selected projects around multimodal AI, autonomous driving, active acoustic sens
   </div>
 
   <div class="card card--highlight-blue" id="vlm-dm">
-    <a href="{{ '/projects/vlm-dm/' | relative_url }}"><img src="{{ '/assets/images/card_vlmdm.jpg' | relative_url }}" alt="VLM-DM project card" /></a>
+    <a class="vlmdm-cover" href="{{ '/projects/vlm-dm/' | relative_url }}"><img src="{{ '/assets/images/card_vlmdm_attention.jpg' | relative_url }}" width="2058" height="1565" loading="lazy" alt="VLM-DM paper attention visualizations on SAM-DD, KMU-FED, and NTHU-DDD" /></a>
     <div class="card-body">
       <div class="card-title">VLM-DM <span class="paper-badge paper-badge--blue">IEEE IV 2025</span></div>
       <p class="card-text">Unified visual-language model for multitask driver monitoring, covering distraction, emotion, and drowsiness recognition with parameter-efficient LoRA adaptation.</p>

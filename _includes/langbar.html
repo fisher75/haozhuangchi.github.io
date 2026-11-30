@@ -1,3 +1,5 @@
-<div class="notice--info" style="margin-top:0.8rem;">
-  <b>Language</b>: <a href="{{ '/' | relative_url }}">English</a> · <a href="{{ '/zh/' | relative_url }}">中文</a>
-</div>
+<nav class="language-switch" aria-label="Language">
+  <span>Language</span>
+  <a href="{{ '/' | relative_url }}" lang="en"{% unless page.nav == 'main_zh' %} aria-current="true"{% endunless %}>English</a>
+  <a href="{{ '/zh/' | relative_url }}" lang="zh-CN"{% if page.nav == 'main_zh' %} aria-current="true"{% endif %}>中文</a>
+</nav>

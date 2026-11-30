@@ -3,9 +3,7 @@ layout: splash
 permalink: /
 nav: main
 header:
-  overlay_color: "#000"
-  overlay_filter: "0.25"
-  overlay_image: /assets/images/cover.jpg
+  overlay_color: "#142b45"
   actions:
     - label: "Projects"
       url: /projects/
@@ -172,7 +170,7 @@ excerpt: >
   </div>
 
   <div class="card card--highlight-blue">
-    <a href="{{ '/projects/vlm-dm/' | relative_url }}"><img src="{{ '/assets/images/card_vlmdm.jpg' | relative_url }}" alt="VLM-DM" /></a>
+    <a class="vlmdm-cover" href="{{ '/projects/vlm-dm/' | relative_url }}"><img src="{{ '/assets/images/card_vlmdm_attention.jpg' | relative_url }}" width="2058" height="1565" loading="lazy" alt="VLM-DM paper attention visualizations on SAM-DD, KMU-FED, and NTHU-DDD" /></a>
     <div class="card-body">
       <div class="card-title">VLM-DM <span class="paper-badge paper-badge--blue">IEEE IV 2025</span></div>
       <p class="card-text">Unified VLM for multitask driver monitoring with LoRA (distraction / emotion / drowsiness). Accepted by IEEE IV 2025.</p>
@@ -189,8 +187,3 @@ excerpt: >
     </div>
   </div>
 </div>
----
-
-## Quick links
-- **CV (PDF):** [Haozhuang_Chi_CV.pdf]({{ '/assets/cv/Haozhuang_Chi_CV.pdf' | relative_url }})
-- **IV 2025 paper (PDF):** [VLM-DM_IV2025.pdf]({{ '/assets/papers/VLM-DM_IV2025.pdf' | relative_url }})
