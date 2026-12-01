@@ -4,6 +4,7 @@ permalink: /
 nav: main
 description: "Haozhuang Chi (迟浩壮) is a PhD candidate at NTU Singapore researching autonomous driving, embodied AI, multimodal world models and vision-language-action models."
 header:
+  title: "Haozhuang Chi"
   overlay_color: "#030b17"
   earth: true
   actions:

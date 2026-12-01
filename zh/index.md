@@ -4,6 +4,7 @@ permalink: /zh/
 nav: main_zh
 description: "迟浩壮（Haozhuang Chi），新加坡南洋理工大学博士生，研究自动驾驶、具身智能、多模态世界模型、大模型与视觉语言动作模型（VLA）。个人主页汇集研究项目、论文与学术经历。"
 header:
+  title: "Haozhuang Chi"
   overlay_color: "#030b17"
   earth: true
   actions:
