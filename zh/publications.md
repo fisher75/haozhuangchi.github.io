@@ -6,10 +6,6 @@ nav: main_zh
 
 {% include langbar.html %}
 
-论文信息参考我的 [Google Scholar 主页](https://scholar.google.com/citations?user=-leHBjoAAAAJ&hl=zh-CN)，并根据项目主页及出版方页面核对。预印本与正式发表论文分别标明。
-
-每年内按时间由新到旧排列：有预印本的以首版公开时间为准，其他以发表时间为准。
-
 ## 最新工作
 
 **ActListen: Acoustic World Models for 3D LiDAR Sound-Source Segmentation.** <span class="paper-badge paper-badge--actlisten">最新项目 · 共同一作</span><br>

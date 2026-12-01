@@ -6,10 +6,6 @@ nav: main
 
 {% include langbar.html %}
 
-Research publications are checked against my [Google Scholar profile](https://scholar.google.com/citations?user=-leHBjoAAAAJ&hl=zh-CN), project pages, and publisher records. Preprints and published papers are labeled separately.
-
-Within each year, entries are ordered newest first by their initial preprint release, or publication date when no preprint is listed.
-
 ## Latest Work
 
 **ActListen: Acoustic World Models for 3D LiDAR Sound-Source Segmentation.** <span class="paper-badge paper-badge--actlisten">New · Co-first author</span><br>
