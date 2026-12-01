@@ -2,6 +2,7 @@
 title: "Projects"
 permalink: /projects/
 nav: main
+classes: wide
 ---
 
 {% include langbar.html %}

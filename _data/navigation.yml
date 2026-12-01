@@ -7,8 +7,6 @@ main:
     url: /projects/
   - title: "Publications"
     url: /publications/
-  - title: "CV"
-    url: /cv/
   - title: "中文"
     url: /zh/
 
@@ -21,7 +19,5 @@ main_zh:
     url: /zh/projects/
   - title: "论文"
     url: /zh/publications/
-  - title: "简历"
-    url: /zh/cv/
   - title: "EN"
     url: /

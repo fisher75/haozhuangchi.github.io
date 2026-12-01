@@ -15,8 +15,6 @@ header:
       url: https://scholar.google.com/citations?user=-leHBjoAAAAJ&hl=zh-CN
     - label: "LinkedIn"
       url: https://www.linkedin.com/in/haozhuang-chi
-    # - label: "CV (PDF)"
-      # url: /assets/cv/Haozhuang_Chi_CV.pdf
 excerpt: >
   PhD (Autonomous Driving & Embodied AI) working on **Multimodal LLMs**, **VLA**, and **World Models** for safety-critical perception, prediction, and decision-making.
 ---

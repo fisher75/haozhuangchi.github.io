@@ -25,4 +25,3 @@ Unify multiple driver-monitoring tasks (distraction / emotion / drowsiness) in a
 ## Artifacts
 - Paper: **[VLM-DM_IV2025.pdf]({{ '/assets/papers/VLM-DM_IV2025.pdf' | relative_url }})**
 - DOI: **[10.1109/IV64158.2025.11097620](https://doi.org/10.1109/IV64158.2025.11097620)**
-- CV: **[Haozhuang_Chi_CV.pdf]({{ '/assets/cv/Haozhuang_Chi_CV.pdf' | relative_url }})**

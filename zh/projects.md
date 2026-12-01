@@ -2,6 +2,7 @@
 title: "项目"
 permalink: /zh/projects/
 nav: main_zh
+classes: wide
 ---
 
 {% include langbar.html %}

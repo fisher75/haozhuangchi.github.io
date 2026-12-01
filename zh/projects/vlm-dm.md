@@ -25,4 +25,3 @@ Haozhuang Chi, Haohan Yang, Lie Yang, Chen Lv.
 ## 资源
 - 论文：**[VLM-DM_IV2025.pdf]({{ '/assets/papers/VLM-DM_IV2025.pdf' | relative_url }})**
 - DOI：**[10.1109/IV64158.2025.11097620](https://doi.org/10.1109/IV64158.2025.11097620)**
-- 简历：**[Haozhuang_Chi_CV.pdf]({{ '/assets/cv/Haozhuang_Chi_CV.pdf' | relative_url }})**
