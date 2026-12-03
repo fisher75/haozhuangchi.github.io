@@ -21,6 +21,7 @@ Selected projects around multimodal AI, autonomous driving, active acoustic sens
       <p class="card-text">Acoustic World Models for 3D LiDAR Sound-Source Segmentation. Next-Best-Ear selects informative listening poses to refine source masks on the original LiDAR scan, with evaluation on the AudLiSeg benchmark.</p>
       <p class="project-links">
         <a class="btn btn--primary" href="https://empactlab.github.io/ActListen/" target="_blank" rel="noopener noreferrer">Project page</a>
+        <a class="btn" href="https://arxiv.org/abs/2611.38645" target="_blank" rel="noopener noreferrer">arXiv</a>
         <a class="btn" href="https://empactlab.github.io/ActListen/#video" target="_blank" rel="noopener noreferrer">Demo</a>
       </p>
     </div>

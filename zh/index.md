@@ -123,6 +123,7 @@ excerpt: >
       <p class="card-text">声学世界模型引导主动聆听，在单次三维 LiDAR 扫描中分割发声物体，并提出 AudLiSeg 评测基准。</p>
       <p class="project-links">
         <a class="btn btn--primary" href="https://empactlab.github.io/ActListen/" target="_blank" rel="noopener noreferrer">项目页</a>
+        <a class="btn" href="https://arxiv.org/abs/2611.38645" target="_blank" rel="noopener noreferrer">arXiv</a>
       </p>
     </div>
   </div>

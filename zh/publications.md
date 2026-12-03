@@ -10,8 +10,8 @@ nav: main_zh
 
 **ActListen: Acoustic World Models for 3D LiDAR Sound-Source Segmentation.** <span class="paper-badge paper-badge--actlisten">最新项目 · 共同一作</span><br>
 **Haozhuang Chi**\*, Soumyaratna Debnath\*, Haoyu Li, Taorui Wang, Chen Lv, Addison Lin Wang.<br>
-*研究手稿，2026。arXiv 和代码尚未发布。* \* 共同第一作者。<br>
-**[项目页](https://empactlab.github.io/ActListen/)** · **[演示](https://empactlab.github.io/ActListen/#video)**
+*arXiv 预印本 arXiv:2611.38645，2026。代码尚未发布。* \* 共同第一作者。<br>
+**[项目页](https://empactlab.github.io/ActListen/)** · **[arXiv](https://arxiv.org/abs/2611.38645)** · **[PDF](https://arxiv.org/pdf/2611.38645)** · **[演示](https://empactlab.github.io/ActListen/#video)**
 
 ## 2026
 

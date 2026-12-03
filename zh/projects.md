@@ -21,6 +21,7 @@ classes: wide
       <p class="card-text">面向三维 LiDAR 声源分割的声学世界模型。通过 Next-Best-Ear 选择有信息量的聆听位置，逐步优化原始点云中的声源掩码，并在 AudLiSeg 基准上评测。</p>
       <p class="project-links">
         <a class="btn btn--primary" href="https://empactlab.github.io/ActListen/" target="_blank" rel="noopener noreferrer">项目页</a>
+        <a class="btn" href="https://arxiv.org/abs/2611.38645" target="_blank" rel="noopener noreferrer">arXiv</a>
         <a class="btn" href="https://empactlab.github.io/ActListen/#video" target="_blank" rel="noopener noreferrer">演示</a>
       </p>
     </div>

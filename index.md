@@ -148,6 +148,7 @@ excerpt: >
       <p class="card-text">Acoustic world models guide active listening to segment sound sources in a single 3D LiDAR scan. Introducing the AudLiSeg benchmark.</p>
       <p class="project-links">
         <a class="btn btn--primary" href="https://empactlab.github.io/ActListen/" target="_blank" rel="noopener noreferrer">Project page</a>
+        <a class="btn" href="https://arxiv.org/abs/2611.38645" target="_blank" rel="noopener noreferrer">arXiv</a>
       </p>
     </div>
   </div>
